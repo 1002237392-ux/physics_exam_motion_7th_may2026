@@ -158,6 +158,14 @@
   .score-row { background: #f0f8ff; border-radius: 8px; padding: 14px 16px; display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; }
   .score-row .big { font-size: 28px; font-weight: 700; color: #1A5276; }
 
+  /* FEEDBACK */
+  .fb-choice { padding: 10px 16px; border-radius: 10px; border: 2px solid #e0e0e0; background: white; cursor: pointer; font-size: 15px; font-weight: 600; transition: all 0.18s; color: #444; font-family: inherit; }
+  .fb-choice:hover { border-color: #ab47bc; background: #f9f0ff; }
+  .fb-choice.selected { background: linear-gradient(135deg, #6a1b9a, #ab47bc); color: white; border-color: #6a1b9a; box-shadow: 0 2px 8px rgba(106,27,154,0.3); }
+  .star { font-size: 36px; cursor: pointer; transition: transform 0.1s; display: inline-block; opacity: 0.35; }
+  .star.lit { opacity: 1; transform: scale(1.15); }
+  .star:hover { transform: scale(1.2); }
+
   /* PASSWORD */
   .password-section { max-width: 380px; margin: 100px auto; padding: 20px; }
   .password-card { background: white; border-radius: 16px; padding: 36px; box-shadow: 0 4px 20px rgba(0,0,0,0.08); }
@@ -180,6 +188,11 @@
   .bar-fill.grade-c-bar { background: #f39c12; }
   .bar-fill.grade-d-bar { background: #e74c3c; }
   .bar-count { width: 30px; text-align: left; color: #888; flex-shrink: 0; }
+
+  /* FEEDBACK BUTTONS */
+  .fb-choice { padding: 10px 18px; border-radius: 10px; border: 2px solid #e0e0e0; background: white; cursor: pointer; font-size: 15px; font-weight: 600; transition: all 0.15s; color: #444; font-family: inherit; }
+  .fb-choice:hover { border-color: #7b1fa2; background: #f3e5f5; color: #4a148c; }
+  .fb-choice.fb-selected { background: linear-gradient(135deg,#4a148c,#7b1fa2); color: white; border-color: #4a148c; box-shadow: 0 3px 10px rgba(74,20,140,0.3); }
 
   @media(max-width:600px) {
     .stats-grid { grid-template-columns: repeat(2,1fr); }
@@ -276,6 +289,7 @@
     <div class="header-main">
       <h1>🔬 امتحان فيزياء</h1>
       <div class="subtitle" id="student-name-display">الصف السابع | موضوع: الحركة</div>
+      <div style="font-size:11px;opacity:0.7;margin-top:4px;">🔐 امتحانك الشخصي — الأرقام مخصصة لك</div>
       <span class="total-badge">⭐ المجموع الكلي: 100 علامة</span>
     </div>
   </div>
@@ -318,8 +332,8 @@
           </div>
 
           <div class="q-sub">
-            <div class="q-sub-text">ب. جسم يتحرك بسرعة ثابتة V = 3 m/s، وموقعه الابتدائي X₀ = 10 m. ما موقعه بعد 4 ثوانٍ؟</div>
-            <div class="choices" id="q1b">
+            <div class="q-sub-text" id="q1b-text">ب. جسم يتحرك بسرعة ثابتة <strong>V = 3 m/s</strong>، وموقعه الابتدائي <strong>X₀ = 10 m</strong>. ما موقعه بعد <strong>4 ثوانٍ</strong>؟</div>
+            <div class="choices" id="q1b-choices">
               <label class="choice-label"><input type="radio" name="q1b" value="1"> X = 22 m</label>
               <label class="choice-label"><input type="radio" name="q1b" value="2"> X = 12 m</label>
               <label class="choice-label"><input type="radio" name="q1b" value="3"> X = 34 m</label>
@@ -386,15 +400,15 @@
               <span style="font-size:12px;background:linear-gradient(135deg,#667eea,#764ba2);color:white;border-radius:10px;padding:2px 10px;font-weight:700;">💡 فهم</span>
             </span>
           </div>
-          <div class="q-sub-text" style="margin-bottom:12px;">جسم يتحرك بسرعة ثابتة V = 4 m/s، وموقعه الابتدائي X₀ = 2 m</div>
+          <div class="q-sub-text" id="q3-desc" style="margin-bottom:12px;">جسم يتحرك بسرعة ثابتة <strong>V = 4 m/s</strong>، وموقعه الابتدائي <strong>X₀ = 2 m</strong></div>
           <table class="fill-table">
             <thead><tr><th>t (s) الزمن</th><th>X (m) الموقع</th></tr></thead>
             <tbody>
-              <tr><td class="given">0</td><td class="given">2</td></tr>
-              <tr><td class="given">2</td><td><input type="number" id="q3_1" placeholder="؟"></td></tr>
-              <tr><td class="given">4</td><td><input type="number" id="q3_2" placeholder="؟"></td></tr>
-              <tr><td><input type="number" id="q3_3" placeholder="؟"></td><td class="given">18</td></tr>
-              <tr><td><input type="number" id="q3_4" placeholder="؟"></td><td class="given">26</td></tr>
+              <tr><td class="given">0</td><td class="given" id="q3-given-X0">2</td></tr>
+              <tr><td class="given">2</td><td><input type="number" id="q3_1" placeholder="؟" data-correct="10"></td></tr>
+              <tr><td class="given">4</td><td><input type="number" id="q3_2" placeholder="؟" data-correct="18"></td></tr>
+              <tr><td><input type="number" id="q3_3" placeholder="؟" data-correct="4"></td><td class="given" id="q3-givenX-a">18</td></tr>
+              <tr><td><input type="number" id="q3_4" placeholder="؟" data-correct="6"></td><td class="given" id="q3-givenX-b">26</td></tr>
             </tbody>
           </table>
         </div>
@@ -447,7 +461,7 @@
           </div>
           <div class="q-sub">
             <div class="q-sub-text">أ. سيارة تبدأ من السكون وتتسارع بتسارع a = 2 m/s². ما سرعتها بعد 5 ثوانٍ؟</div>
-            <div class="choices">
+            <div class="choices" id="q5a-choices">
               <label class="choice-label"><input type="radio" name="q5a" value="1"> V = 5 m/s</label>
               <label class="choice-label"><input type="radio" name="q5a" value="2"> V = 10 m/s</label>
               <label class="choice-label"><input type="radio" name="q5a" value="3"> V = 7 m/s</label>
@@ -455,8 +469,8 @@
             </div>
           </div>
           <div class="q-sub">
-            <div class="q-sub-text">ب. جسم يتحرك بسرعة ابتدائية V₀ = 10 m/s وتسارع a = -2 m/s². متى يتوقف الجسم؟</div>
-            <div class="choices">
+            <div class="q-sub-text" id="q5b-text">ب. جسم يتحرك بسرعة ابتدائية <strong>V₀ = 10 m/s</strong> وتسارع <strong>a = -2 m/s²</strong>. متى يتوقف الجسم؟</div>
+            <div class="choices" id="q5b-choices">
               <label class="choice-label"><input type="radio" name="q5b" value="1"> بعد t = 10 s</label>
               <label class="choice-label"><input type="radio" name="q5b" value="2"> بعد t = 5 s</label>
               <label class="choice-label"><input type="radio" name="q5b" value="3"> بعد t = 2 s</label>
@@ -474,15 +488,15 @@
               <span style="font-size:12px;background:linear-gradient(135deg,#667eea,#764ba2);color:white;border-radius:10px;padding:2px 10px;font-weight:700;">💡 فهم</span>
             </span>
           </div>
-          <div class="q-sub-text" style="margin-bottom:12px;">جسم بدأ من السكون (V₀ = 0) بتسارع a = 3 m/s²</div>
+          <div class="q-sub-text" id="q6-desc" style="margin-bottom:12px;">جسم بدأ من السكون (V₀ = 0) بتسارع <strong>a = 3 m/s²</strong></div>
           <table class="fill-table">
             <thead><tr><th>t (s) الزمن</th><th>V (m/s) السرعة</th></tr></thead>
             <tbody>
               <tr><td class="given">0</td><td class="given">0</td></tr>
               <tr><td class="given">2</td><td><input type="number" id="q6_1" placeholder="؟"></td></tr>
               <tr><td class="given">4</td><td><input type="number" id="q6_2" placeholder="؟"></td></tr>
-              <tr><td><input type="number" id="q6_3" placeholder="؟"></td><td class="given">15</td></tr>
-              <tr><td class="given">7</td><td><input type="number" id="q6_4" placeholder="؟"></td></tr>
+              <tr><td><input type="number" id="q6_3" placeholder="؟"></td><td class="given" id="q6-givenV">15</td></tr>
+              <tr><td class="given" id="q6-t4">7</td><td><input type="number" id="q6_4" placeholder="؟"></td></tr>
             </tbody>
           </table>
         </div>
@@ -496,7 +510,7 @@
               <span style="font-size:12px;background:linear-gradient(135deg,#667eea,#764ba2);color:white;border-radius:10px;padding:2px 10px;font-weight:700;">✏️ تطبيق</span>
             </span>
           </div>
-          <div class="q-sub-text" style="margin-bottom:12px;">قطار يتحرك بسرعة ابتدائية V₀ = 20 m/s ويكبح (يتباطأ) بتسارع a = -4 m/s².</div>
+          <div class="q-sub-text" id="q7-desc" style="margin-bottom:12px;">قطار يتحرك بسرعة ابتدائية <strong>V₀ = 20 m/s</strong> ويكبح (يتباطأ) بتسارع <strong>a = -4 m/s²</strong>.</div>
           <div class="q-sub">
             <div class="q-sub-text">أ. اكتب المعادلة الرياضية التي تصف سرعة القطار كدالة للزمن:</div>
             <div class="short-answer"><textarea id="q7a" placeholder="اكتب إجابتك هنا..."></textarea></div>
@@ -533,7 +547,7 @@
               <span style="font-size:12px;background:linear-gradient(135deg,#667eea,#764ba2);color:white;border-radius:10px;padding:2px 10px;font-weight:700;">🔬 تحليل</span>
             </span>
           </div>
-          <div class="q-sub-text" style="margin-bottom:12px;">الرسم البياني يصف موقع سيارة كدالة للزمن:</div>
+          <div class="q-sub-text" id="q8-desc" style="margin-bottom:12px;">الرسم البياني يصف موقع سيارة كدالة للزمن:</div>
           <div style="background:#f8fafc;border-radius:10px;padding:16px;margin-bottom:16px;text-align:center;">
             <canvas id="graph-q8" width="460" height="260" style="max-width:100%;border-radius:6px;"></canvas>
             <div style="font-size:13px;color:#888;margin-top:6px;">رسم بياني للموقع (X) بدلالة الزمن (t)</div>
@@ -569,7 +583,7 @@
               <span style="font-size:12px;background:linear-gradient(135deg,#667eea,#764ba2);color:white;border-radius:10px;padding:2px 10px;font-weight:700;">🔬 تحليل</span>
             </span>
           </div>
-          <div class="q-sub-text" style="margin-bottom:12px;">الرسم البياني يصف سرعة جسم كدالة للزمن:</div>
+          <div class="q-sub-text" id="q9-desc" style="margin-bottom:12px;">الرسم البياني يصف سرعة جسم كدالة للزمن:</div>
           <div style="background:#f8fafc;border-radius:10px;padding:16px;margin-bottom:16px;text-align:center;">
             <canvas id="graph-q9" width="460" height="260" style="max-width:100%;border-radius:6px;"></canvas>
             <div style="font-size:13px;color:#888;margin-top:6px;">رسم بياني للسرعة (V) بدلالة الزمن (t)</div>
@@ -612,11 +626,11 @@
               <span style="font-size:12px;background:linear-gradient(135deg,#667eea,#764ba2);color:white;border-radius:10px;padding:2px 10px;font-weight:700;">🏆 تقييم وإبداع</span>
             </span>
           </div>
-          <div class="q-sub-text" style="margin-bottom:16px;">أُجريت تجربة لدراسة حركة عربة تنزلق على مسار مائل أملس. بدأت العربة من السكون (V₀ = 0).<br><br>
+          <div class="q-sub-text" style="margin-bottom:16px;">أُجريت تجربة لدراسة حركة عربة تنزلق على مسار مائل أملس. بدأت العربة من السكون (V₀ = 0). التسارع الملاحَظ: <strong id="q10-a-val">2.5</strong> m/s²<br><br>
           <strong>نتائج التجربة:</strong></div>
           <table class="fill-table" style="margin-bottom:20px;max-width:300px;">
             <thead><tr><th>t (s)</th><th>V (m/s)</th></tr></thead>
-            <tbody>
+            <tbody id="q10-tbody">
               <tr><td>0</td><td>0</td></tr>
               <tr><td>1</td><td>2.5</td></tr>
               <tr><td>2</td><td>5.0</td></tr>
@@ -736,6 +750,106 @@
       <div style="font-weight:700;color:#856404;font-size:15px;margin-bottom:6px;">⚠️ ملاحظة للطالب</div>
       <div style="color:#856404;font-size:14px;line-height:1.8;">الأسئلة المفتوحة (الكتابية) ستُصحَّح يدوياً من قِبل المعلمة. العلامة النهائية ستُبلَّغ لاحقاً.</div>
     </div>
+
+    <!-- STUDENT FEEDBACK SURVEY -->
+    <div class="section-card">
+      <div class="section-header" style="background:linear-gradient(135deg,#6a1b9a,#ab47bc);">
+        <h2>💬 رأيك يهمنا — تقييم تجربة الامتحان</h2>
+        <div class="marks" style="opacity:0.9;font-size:13px;">هذا التقييم سري ويساعدنا على تحسين الامتحانات القادمة ✨</div>
+      </div>
+      <div class="section-body" id="feedback-form-body">
+
+        <!-- Q: Difficulty -->
+        <div class="question">
+          <div class="q-sub-text" style="font-weight:700;margin-bottom:10px;">1. كيف وجدت مستوى صعوبة الامتحان؟</div>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;">
+            <button class="fb-choice" onclick="setFB('difficulty','سهل جداً',this)">😄 سهل جداً</button>
+            <button class="fb-choice" onclick="setFB('difficulty','مناسب',this)">🙂 مناسب</button>
+            <button class="fb-choice" onclick="setFB('difficulty','صعب بعض الشيء',this)">😐 صعب بعض الشيء</button>
+            <button class="fb-choice" onclick="setFB('difficulty','صعب جداً',this)">😓 صعب جداً</button>
+          </div>
+          <input type="hidden" id="fb_difficulty">
+        </div>
+
+        <!-- Q: Time -->
+        <div class="question">
+          <div class="q-sub-text" style="font-weight:700;margin-bottom:10px;">2. هل الوقت المخصص كان كافياً؟</div>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;">
+            <button class="fb-choice" onclick="setFB('time','أكثر من كافٍ',this)">⏰ أكثر من كافٍ</button>
+            <button class="fb-choice" onclick="setFB('time','كافٍ',this)">✅ كافٍ</button>
+            <button class="fb-choice" onclick="setFB('time','قليل',this)">⏱️ قليل</button>
+            <button class="fb-choice" onclick="setFB('time','لم يكفِ أبداً',this)">🚫 لم يكفِ أبداً</button>
+          </div>
+          <input type="hidden" id="fb_time">
+        </div>
+
+        <!-- Q: Clarity -->
+        <div class="question">
+          <div class="q-sub-text" style="font-weight:700;margin-bottom:10px;">3. هل كانت أسئلة الامتحان واضحة ومفهومة؟</div>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;">
+            <button class="fb-choice" onclick="setFB('clarity','واضحة جداً',this)">💎 واضحة جداً</button>
+            <button class="fb-choice" onclick="setFB('clarity','واضحة',this)">👍 واضحة</button>
+            <button class="fb-choice" onclick="setFB('clarity','بعضها غير واضح',this)">🤔 بعضها غير واضح</button>
+            <button class="fb-choice" onclick="setFB('clarity','كثير منها غير واضح',this)">😕 كثير غير واضح</button>
+          </div>
+          <input type="hidden" id="fb_clarity">
+        </div>
+
+        <!-- Q: Fair -->
+        <div class="question">
+          <div class="q-sub-text" style="font-weight:700;margin-bottom:10px;">4. هل شعرت أن الامتحان عادل وشامل للمادة؟</div>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;">
+            <button class="fb-choice" onclick="setFB('fair','عادل جداً',this)">⚖️ عادل جداً</button>
+            <button class="fb-choice" onclick="setFB('fair','عادل',this)">✔️ عادل</button>
+            <button class="fb-choice" onclick="setFB('fair','فيه بعض الملاحظات',this)">📝 فيه ملاحظات</button>
+            <button class="fb-choice" onclick="setFB('fair','غير عادل',this)">❌ غير عادل</button>
+          </div>
+          <input type="hidden" id="fb_fair">
+        </div>
+
+        <!-- Q: Digital experience -->
+        <div class="question">
+          <div class="q-sub-text" style="font-weight:700;margin-bottom:10px;">5. كيف كانت تجربة الامتحان الإلكتروني مقارنةً بالورقي؟</div>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;">
+            <button class="fb-choice" onclick="setFB('digital','أفضل بكثير',this)">🚀 أفضل بكثير</button>
+            <button class="fb-choice" onclick="setFB('digital','أفضل',this)">👏 أفضل</button>
+            <button class="fb-choice" onclick="setFB('digital','متساوي',this)">🤝 متساوٍ</button>
+            <button class="fb-choice" onclick="setFB('digital','أفضل بالورقي',this)">📄 أفضل بالورقي</button>
+          </div>
+          <input type="hidden" id="fb_digital">
+        </div>
+
+        <!-- Q: Stars rating -->
+        <div class="question" style="border-bottom:none;margin-bottom:0;padding-bottom:0;">
+          <div class="q-sub-text" style="font-weight:700;margin-bottom:12px;">6. أعطِ الامتحان تقييماً عاماً:</div>
+          <div style="display:flex;gap:8px;justify-content:center;margin-bottom:12px;" id="star-row">
+            <span class="star" onclick="setStar(1)">⭐</span>
+            <span class="star" onclick="setStar(2)">⭐</span>
+            <span class="star" onclick="setStar(3)">⭐</span>
+            <span class="star" onclick="setStar(4)">⭐</span>
+            <span class="star" onclick="setStar(5)">⭐</span>
+          </div>
+          <input type="hidden" id="fb_stars">
+        </div>
+
+        <!-- Open comment -->
+        <div style="margin-top:20px;">
+          <div class="q-sub-text" style="font-weight:700;margin-bottom:8px;">7. هل لديك ملاحظة أو اقتراح للمعلمة؟ (اختياري)</div>
+          <textarea id="fb_comment" placeholder="اكتب ملاحظتك هنا..." style="width:100%;padding:14px;border:2px solid #e0e0e0;border-radius:10px;font-size:16px;direction:rtl;resize:vertical;min-height:80px;font-family:inherit;"></textarea>
+        </div>
+
+        <div style="text-align:center;margin-top:20px;">
+          <button onclick="submitFeedback()" style="background:linear-gradient(135deg,#6a1b9a,#ab47bc);color:white;padding:12px 36px;border:none;border-radius:12px;font-size:17px;font-weight:800;cursor:pointer;box-shadow:0 4px 14px rgba(106,27,154,0.35);">
+            💜 أرسل تقييمك
+          </button>
+        </div>
+        <div id="fb-thanks" style="display:none;text-align:center;padding:20px;background:linear-gradient(135deg,#e8f5e9,#f3e5f5);border-radius:12px;margin-top:16px;">
+          <div style="font-size:36px;margin-bottom:8px;">🌟</div>
+          <div style="font-size:18px;font-weight:700;color:#2e7d32;">شكراً جزيلاً على تقييمك!</div>
+          <div style="font-size:14px;color:#555;margin-top:4px;">رأيك سيساعد في تحسين تجربة الامتحانات القادمة 💪</div>
+        </div>
+      </div>
+    </div>
   </div>
 </div>
 
@@ -784,6 +898,12 @@
       <button class="download-btn" onclick="downloadReport()">⬇ تحميل التقرير الكامل</button>
     </div>
 
+    <!-- FEEDBACK SUMMARY (shown only if data exists) -->
+    <div id="feedback-summary-card" class="results-table-wrap" style="display:none;margin-bottom:20px;">
+      <h3>💬 ملخص تقييمات الطلاب</h3>
+      <div id="feedback-summary-body" style="padding:16px 24px;"></div>
+    </div>
+
     <div class="results-table-wrap">
       <h3>قائمة الطلاب</h3>
       <table class="results-table" id="results-table">
@@ -815,6 +935,293 @@
 </div>
 
 <script>
+
+// ============================================================
+// PARAMETRIC QUESTION SYSTEM — منع الغش بأرقام مخصصة لكل طالب
+// ============================================================
+let P = {}; // current student's parameters
+
+function seededRand(seed, index) {
+  // Simple LCG seeded by student code + index
+  let s = seed + index * 2654435761;
+  s = ((s >>> 16) ^ s) * 0x45d9f3b;
+  s = ((s >>> 16) ^ s) * 0x45d9f3b;
+  s = (s >>> 16) ^ s;
+  return (s >>> 0) / 4294967295;
+}
+
+function strToSeed(str) {
+  let h = 0;
+  for (let i = 0; i < str.length; i++) {
+    h = Math.imul(31, h) + str.charCodeAt(i) | 0;
+  }
+  return Math.abs(h);
+}
+
+function pick(arr, seed, idx) {
+  return arr[Math.floor(seededRand(seed, idx) * arr.length)];
+}
+
+function generateParams(studentCode) {
+  const seed = strToSeed(studentCode);
+  
+  // Q1b: جسم بسرعة ثابتة → موقع بعد t ثوانٍ
+  const q1b_V  = pick([2,3,4,5], seed, 1);       // m/s
+  const q1b_X0 = pick([5,8,10,12,15], seed, 2);  // m
+  const q1b_t  = pick([3,4,5,6], seed, 3);        // s
+  const q1b_ans = q1b_X0 + q1b_V * q1b_t;
+
+  // Q3: أكمل الجدول — V و X0 مختلفان
+  const q3_V  = pick([3,4,5,6], seed, 4);
+  const q3_X0 = pick([2,3,4,5], seed, 5);
+  const q3_t1=2, q3_t2=4;
+  const q3_X1  = q3_X0 + q3_V * q3_t1;   // cell 1: X at t=2
+  const q3_X2  = q3_X0 + q3_V * q3_t2;   // cell 2: X at t=4
+  const q3_Xb  = q3_X0 + q3_V * 4;       // given X → find t (will be different)
+  // Generate two "find t" rows with nice values
+  const q3_ta_t = pick([4,5,6,7], seed, 6);
+  const q3_ta_X = q3_X0 + q3_V * q3_ta_t;
+  const q3_tb_t = pick([7,8,9,10], seed, 7);
+  const q3_tb_X = q3_X0 + q3_V * q3_tb_t;
+
+  // Q5a: سيارة تتسارع → سرعة بعد t
+  const q5a_a  = pick([2,3,4], seed, 8);
+  const q5a_t  = pick([4,5,6], seed, 9);
+  const q5a_ans = q5a_a * q5a_t; // V0=0
+
+  // Q5b: يتحرك بتسارع سالب → متى يتوقف
+  const q5b_V0 = pick([12,15,16,20], seed, 10);
+  const q5b_a  = pick([2,3,4,5], seed, 11);
+  const q5b_ans = q5b_V0 / q5b_a; // t = V0 / |a|
+
+  // Q6: أكمل جدول السرعة — V = at (V0=0)
+  const q6_a = pick([2,3,4], seed, 12);
+  const q6_t_ask = pick([5,6,7,8], seed, 13); // the "find t" row
+  const q6_V_ask_val = pick([12,15,18,20], seed, 14); // V given → find t (must be divisible)
+  // ensure q6_V_ask_val divisible by q6_a nicely
+  const q6_Vgiven_t = q6_V_ask_val / q6_a; // this may not be integer — fix:
+  const q6_V_nice = q6_a * pick([4,5,6], seed, 15);
+  const q6_t_from_V = q6_V_nice / q6_a;
+
+  // Q7: قطار يكبح
+  const q7_V0 = pick([20,24,30,36], seed, 16);
+  const q7_a  = pick([3,4,5,6], seed, 17);
+  const q7_ans = q7_V0 / q7_a;
+
+  // Q8: رسم بياني موقع — 3 نقاط على خط مستقيم
+  const q8_V = pick([4,5,6,7,8], seed, 18);
+  const q8_X0 = pick([2,3,5,8,10], seed, 19);
+  const q8_p1 = [4, q8_X0 + q8_V*4];
+  const q8_p2 = [8, q8_X0 + q8_V*8];
+
+  // Q9: رسم بياني سرعة (تسارع ثابت)
+  const q9_V0 = pick([2,3,4,5], seed, 20);
+  const q9_a  = pick([2,3,4], seed, 21);
+  const q9_p1 = [3, q9_V0 + q9_a*3];
+  const q9_p2 = [6, q9_V0 + q9_a*6];
+
+  // Q10: تجربة العربة — a مختلف، الجدول يتغير
+  const q10_a = pick([2, 2.5, 3, 4], seed, 22);
+
+  return {
+    seed,
+    q1b_V, q1b_X0, q1b_t, q1b_ans,
+    q3_V, q3_X0, q3_X1, q3_X2, q3_ta_t, q3_ta_X, q3_tb_t, q3_tb_X,
+    q5a_a, q5a_t, q5a_ans,
+    q5b_V0, q5b_a, q5b_ans,
+    q6_a, q6_t_ask, q6_V_nice, q6_t_from_V,
+    q7_V0, q7_a, q7_ans,
+    q8_V, q8_X0, q8_p1, q8_p2,
+    q9_V0, q9_a, q9_p1, q9_p2,
+    q10_a
+  };
+}
+
+function renderParams(p) {
+  // ---- Q1b ----
+  const q1b_opts = [
+    p.q1b_ans,
+    p.q1b_X0 + p.q1b_V,          // wrong: only 1 second
+    p.q1b_V * p.q1b_t,            // wrong: forgot X0
+    p.q1b_X0 - p.q1b_V * p.q1b_t // wrong: subtracted
+  ].map(v => v + ' m');
+  
+  // Shuffle options but track correct index
+  const correctVal = q1b_opts[0];
+  shuffleArr(q1b_opts, p.seed + 100);
+  const correctIdx = q1b_opts.indexOf(correctVal) + 1; // 1-based
+  
+  document.getElementById('q1b-text').innerHTML = 
+    `ب. جسم يتحرك بسرعة ثابتة <strong>V = ${p.q1b_V} m/s</strong>، وموقعه الابتدائي <strong>X₀ = ${p.q1b_X0} m</strong>. ما موقعه بعد <strong>${p.q1b_t} ثوانٍ</strong>؟`;
+  const q1bChoices = document.querySelectorAll('#q1b-choices .choice-label');
+  q1b_opts.forEach((v,i) => {
+    if(q1bChoices[i]) q1bChoices[i].lastChild.textContent = ' X = ' + v;
+  });
+  P.q1b_correct = String(correctIdx);
+  
+  // ---- Q3 ----
+  document.getElementById('q3-desc').innerHTML = 
+    `جسم يتحرك بسرعة ثابتة <strong>V = ${p.q3_V} m/s</strong>، وموقعه الابتدائي <strong>X₀ = ${p.q3_X0} m</strong>`;
+  document.getElementById('q3-given-X0').textContent = p.q3_X0;
+  document.getElementById('q3_1').value = '';
+  CORRECT.q3_1 = p.q3_X1;
+  document.getElementById('q3_2').value = '';
+  CORRECT.q3_2 = p.q3_X2;
+  document.getElementById('q3-givenX-a').textContent = p.q3_ta_X;
+  document.getElementById('q3_3').value = '';
+  CORRECT.q3_3 = p.q3_ta_t;
+  document.getElementById('q3-givenX-b').textContent = p.q3_tb_X;
+  document.getElementById('q3_4').value = '';
+  CORRECT.q3_4 = p.q3_tb_t;
+
+  // ---- Q5a ----
+  document.getElementById('q5a-text').innerHTML = 
+    `أ. سيارة تبدأ من السكون وتتسارع بتسارع <strong>a = ${p.q5a_a} m/s²</strong>. ما سرعتها بعد <strong>${p.q5a_t} ثوانٍ</strong>؟`;
+  const q5a_wrong = [p.q5a_t, p.q5a_a + p.q5a_t, p.q5a_ans + 2].map(v => v + ' m/s');
+  const q5a_opts = ['V = ' + p.q5a_ans + ' m/s', 'V = ' + q5a_wrong[0], 'V = ' + q5a_wrong[1], 'V = ' + q5a_wrong[2]];
+  const q5a_correct_val = q5a_opts[0];
+  shuffleArr(q5a_opts, p.seed + 200);
+  P.q5a_correct = String(q5a_opts.indexOf(q5a_correct_val) + 1);
+  const q5aChoices = document.querySelectorAll('#q5a-choices .choice-label');
+  q5a_opts.forEach((v,i) => { if(q5aChoices[i]) q5aChoices[i].lastChild.textContent = ' ' + v; });
+  
+  // ---- Q5b ----
+  document.getElementById('q5b-text').innerHTML = 
+    `ب. جسم يتحرك بسرعة ابتدائية <strong>V₀ = ${p.q5b_V0} m/s</strong> وتسارع <strong>a = -${p.q5b_a} m/s²</strong>. متى يتوقف الجسم؟`;
+  const q5b_right = p.q5b_ans + ' s';
+  const q5b_opts = [
+    'بعد t = ' + q5b_right,
+    'بعد t = ' + (p.q5b_ans * 2) + ' s',
+    'بعد t = ' + (p.q5b_ans / 2) + ' s',
+    'لا يتوقف'
+  ];
+  const q5b_correct_val = q5b_opts[0];
+  shuffleArr(q5b_opts, p.seed + 201);
+  P.q5b_correct = String(q5b_opts.indexOf(q5b_correct_val) + 1);
+  const q5bChoices = document.querySelectorAll('#q5b-choices .choice-label');
+  q5b_opts.forEach((v,i) => { if(q5bChoices[i]) q5bChoices[i].lastChild.textContent = ' ' + v; });
+
+  // ---- Q6 ----
+  document.getElementById('q6-desc').innerHTML = 
+    `جسم بدأ من السكون (V₀ = 0) بتسارع <strong>a = ${p.q6_a} m/s²</strong>`;
+  document.getElementById('q6_1').value = '';
+  CORRECT.q6_1 = p.q6_a * 2;
+  document.getElementById('q6_2').value = '';
+  CORRECT.q6_2 = p.q6_a * 4;
+  document.getElementById('q6-givenV').textContent = p.q6_V_nice;
+  document.getElementById('q6_3').value = '';
+  CORRECT.q6_3 = p.q6_t_from_V;
+  document.getElementById('q6_4').value = '';
+  CORRECT.q6_4 = p.q6_a * p.q6_t_ask;
+  document.getElementById('q6-t4').textContent = p.q6_t_ask;
+
+  // ---- Q7 ----
+  document.getElementById('q7-desc').innerHTML = 
+    `قطار يتحرك بسرعة ابتدائية <strong>V₀ = ${p.q7_V0} m/s</strong> ويكبح (يتباطأ) بتسارع <strong>a = -${p.q7_a} m/s²</strong>.`;
+
+  // ---- Q8 graph ----
+  document.getElementById('q8-desc').innerHTML = 
+    `الرسم البياني يصف موقع سيارة كدالة للزمن:`;
+
+  // ---- Q9 graph ----
+  document.getElementById('q9-desc').innerHTML = 
+    `الرسم البياني يصف سرعة جسم كدالة للزمن:`;
+
+  // ---- Q10 table ----
+  const q10tbody = document.getElementById('q10-tbody');
+  if(q10tbody) {
+    q10tbody.innerHTML = '';
+    [0,1,2,3,4,5].forEach(t => {
+      const V = (p.q10_a * t).toFixed(1);
+      const tr = document.createElement('tr');
+      tr.innerHTML = `<td>${t}</td><td>${V}</td>`;
+      q10tbody.appendChild(tr);
+    });
+  }
+  document.getElementById('q10-a-val').textContent = p.q10_a;
+
+  // Redraw graphs with new params
+  setTimeout(() => {
+    drawGraph('graph-q8',
+      [[0,p.q8_X0],[4,p.q8_p1[1]],[8,p.q8_p2[1]]],
+      'الزمن t (s)', 'الموقع X (m)', '#1A5276'
+    );
+    drawGraph('graph-q9',
+      [[0,p.q9_V0],[3,p.q9_p1[1]],[6,p.q9_p2[1]]],
+      'الزمن t (s)', 'السرعة V (m/s)', '#e67e22'
+    );
+  }, 50);
+
+  // Update CORRECT answers dynamically
+  CORRECT.q1b = P.q1b_correct;
+  CORRECT.q3_1 = p.q3_X1;
+  CORRECT.q3_2 = p.q3_X2;
+  CORRECT.q3_3 = p.q3_ta_t;
+  CORRECT.q3_4 = p.q3_tb_t;
+  CORRECT.q5a  = P.q5a_correct;
+  CORRECT.q5b  = P.q5b_correct;
+  CORRECT.q6_1 = p.q6_a * 2;
+  CORRECT.q6_2 = p.q6_a * 4;
+  CORRECT.q6_3 = p.q6_t_from_V;
+  CORRECT.q6_4 = p.q6_a * p.q6_t_ask;
+  // Update CORRECT_LABELS too
+  CORRECT_LABELS.q1b = 'X = ' + p.q1b_ans + ' m';
+  CORRECT_LABELS.q3_1 = String(p.q3_X1);
+  CORRECT_LABELS.q3_2 = String(p.q3_X2);
+  CORRECT_LABELS.q3_3 = String(p.q3_ta_t);
+  CORRECT_LABELS.q3_4 = String(p.q3_tb_t);
+  CORRECT_LABELS.q5a  = 'V = ' + p.q5a_ans + ' m/s';
+  CORRECT_LABELS.q5b  = 'بعد t = ' + p.q5b_ans + ' s';
+  CORRECT_LABELS.q6_1 = String(p.q6_a * 2);
+  CORRECT_LABELS.q6_2 = String(p.q6_a * 4);
+  CORRECT_LABELS.q6_3 = String(p.q6_t_from_V);
+  CORRECT_LABELS.q6_4 = String(p.q6_a * p.q6_t_ask);
+  // Store params for submission
+  P._raw = p;
+}
+
+function shuffleArr(arr, seed) {
+  for(let i = arr.length - 1; i > 0; i--) {
+    const j = Math.floor(seededRand(seed, i) * (i + 1));
+    [arr[i], arr[j]] = [arr[j], arr[i]];
+  }
+}
+
+// ============================================================
+// FEEDBACK SYSTEM
+// ============================================================
+const fbData = {};
+
+function setFB(key, val, btn) {
+  fbData[key] = val;
+  const parent = btn.closest('.fb-group');
+  parent.querySelectorAll('.fb-choice').forEach(b => b.classList.remove('fb-selected'));
+  btn.classList.add('fb-selected');
+}
+
+function submitFeedback() {
+  const comment = document.getElementById('fb-comment') ? document.getElementById('fb-comment').value.trim() : '';
+  fbData.comment = comment;
+  fbData.submittedAt = new Date().toLocaleString('ar-SA');
+  
+  // Save feedback to the student's submission
+  const subs = getSubmissions();
+  const lastSub = subs[subs.length - 1];
+  if(lastSub) {
+    lastSub.feedback = fbData;
+    saveSubmissions(subs);
+  }
+  
+  document.getElementById('feedback-form-body').innerHTML = `
+    <div style="text-align:center;padding:24px;">
+      <div style="font-size:48px;margin-bottom:12px;">💜</div>
+      <div style="font-size:18px;font-weight:700;color:#6a1b9a;margin-bottom:8px;">شكراً لمشاركتنا رأيك!</div>
+      <div style="font-size:14px;color:#666;">سيساعد تقييمك المعلمة على تطوير الامتحانات القادمة.</div>
+    </div>
+  `;
+}
+
+
 const CORRECT = {
   q1a:'2', q1b:'1', q1c:'2',
   q2_1:'true', q2_2:'true', q2_3:'true', q2_4:'false', q2_5:'false',
@@ -879,8 +1286,12 @@ function startExam() {
   }
   currentStudent = name;
   document.getElementById('student-name-display').textContent = '🎓 الطالب: ' + name + ' | الصف السابع | الحركة';
+  // Generate personalized parameters for this student
+  P = generateParams(name);
   showView('view-student');
-  setTimeout(initGraphs, 150);
+  setTimeout(() => {
+    renderParams(P);
+  }, 100);
 }
 
 function selectTF(btn, fieldId, val) {
@@ -917,7 +1328,7 @@ function gradeSubmission(answers) {
     const ans = String(answers[k] || '').trim();
     const correct = String(CORRECT[k]).trim();
     const isNum = !isNaN(correct);
-    let got = isNum ? (parseFloat(ans) === parseFloat(correct)) : (ans === correct);
+    let got = isNum ? (Math.abs(parseFloat(ans) - parseFloat(correct)) < 0.01) : (ans === correct);
     const m = MARKS[k] || 0;
     if (got) auto += m;
     details[k] = { answer: ans, correct: correct, scored: got ? m : 0, max: m, type: 'auto' };
@@ -957,7 +1368,9 @@ function submitExam() {
     name: currentStudent,
     time: new Date().toLocaleString('ar-SA'),
     answers,
-    grading
+    grading,
+    params: P._raw || {},  // save which numbers this student got
+    feedback: null
   };
 
   const subs = getSubmissions();
@@ -1016,11 +1429,14 @@ function loadTeacherDashboard() {
     else gradeCounts.d++;
   });
 
+  // Compute feedback stats
+  const fbSubs = subs.filter(s => s.feedback && s.feedback.difficulty);
+  
   document.getElementById('stats-grid').innerHTML = `
     <div class="stat-card"><div class="num">${subs.length}</div><div class="lbl">عدد الطلاب</div></div>
-    <div class="stat-card"><div class="num">${avg.toFixed(1)}</div><div class="lbl">متوسط العلامة التلقائية (من 49)</div></div>
-    <div class="stat-card"><div class="num">${max}</div><div class="lbl">أعلى علامة تلقائية</div></div>
-    <div class="stat-card"><div class="num">${min}</div><div class="lbl">أدنى علامة تلقائية</div></div>
+    <div class="stat-card"><div class="num" style="color:#1565C0;">${avg.toFixed(1)}<span style="font-size:14px;color:#aaa;">/49</span></div><div class="lbl">متوسط موضوعي</div><div style="font-size:11px;color:#888;margin-top:2px;">+ 51 يدوي = 100 كلي</div></div>
+    <div class="stat-card"><div class="num" style="color:#27ae60;">${max}</div><div class="lbl">أعلى علامة موضوعية</div></div>
+    <div class="stat-card"><div class="num" style="color:#e74c3c;">${min}</div><div class="lbl">أدنى علامة موضوعية</div></div>
   `;
 
   const total = subs.length;
@@ -1054,17 +1470,56 @@ function loadTeacherDashboard() {
     const autoScore = s.grading.autoScore;
     const pct = Math.round(autoScore / s.grading.autoMax * 100);
     const g = getGrade(pct);
+    const hasFB = s.feedback && s.feedback.difficulty;
+    const fbIcon = hasFB ? '💬' : '';
+    const paramSeed = s.params && s.params.seed ? `<div style="font-size:10px;color:#ccc;margin-top:1px;">seed:${s.params.seed%10000}</div>` : '';
     const tr = document.createElement('tr');
     tr.innerHTML = `
       <td>${i+1}</td>
-      <td style="font-weight:600">${s.name}</td>
+      <td style="font-weight:600">${s.name} ${fbIcon}${paramSeed}</td>
       <td style="color:#888;font-size:13px">${s.time}</td>
-      <td><strong>${autoScore}</strong>/${s.grading.autoMax} تلقائي <span style="color:#aaa;font-size:12px">(+${s.grading.manualMax} يدوي)</span></td>
+      <td>
+        <div style="font-weight:700;font-size:15px;color:#1565C0;">${autoScore}<span style="color:#aaa;font-size:12px;font-weight:400;">/${s.grading.autoMax}</span> موضوعي</div>
+        <div style="font-size:11px;color:#f39c12;margin-top:2px;">+ ${s.grading.manualMax} يدوي = 100 كلي</div>
+      </td>
       <td><span class="grade-badge ${g.cls}">${g.label}</span></td>
       <td><button class="btn-detail" onclick="showDetail(${s.id})">عرض</button></td>
     `;
     tbody.appendChild(tr);
   });
+
+  // Feedback Summary
+  const fbSubs2 = subs.filter(s => s.feedback && s.feedback.difficulty);
+  if(fbSubs2.length > 0) {
+    document.getElementById('feedback-summary-card').style.display = 'block';
+    const countBy = (key) => {
+      const map = {};
+      fbSubs2.forEach(s => {
+        const v = s.feedback[key] || 'لم يجب';
+        map[v] = (map[v]||0) + 1;
+      });
+      return map;
+    };
+    const renderCounts = (map) => Object.entries(map).sort((a,b)=>b[1]-a[1])
+      .map(([k,v]) => `<span style="display:inline-block;background:#f3e5f5;border-radius:20px;padding:3px 12px;margin:3px;font-size:13px;"><strong>${v}</strong> ${k}</span>`).join('');
+    
+    document.getElementById('feedback-summary-body').innerHTML = `
+      <div style="font-size:13px;color:#888;margin-bottom:16px;">${fbSubs2.length} من ${subs.length} طالب أرسل تقييمه</div>
+      <div style="margin-bottom:14px;"><strong style="color:#4a148c;">الصعوبة:</strong> ${renderCounts(countBy('difficulty'))}</div>
+      <div style="margin-bottom:14px;"><strong style="color:#4a148c;">الوقت:</strong> ${renderCounts(countBy('time'))}</div>
+      <div style="margin-bottom:14px;"><strong style="color:#4a148c;">أصعب جزء:</strong> ${renderCounts(countBy('hardPart'))}</div>
+      <div style="margin-bottom:14px;"><strong style="color:#4a148c;">تجربة الاستخدام:</strong> ${renderCounts(countBy('ux'))}</div>
+      <div style="margin-bottom:14px;"><strong style="color:#4a148c;">مستوى الاستعداد:</strong> ${renderCounts(countBy('prep'))}</div>
+      ${fbSubs2.filter(s=>s.feedback.comment).length > 0 ? `
+        <div><strong style="color:#4a148c;">ملاحظات الطلاب:</strong>
+          <div style="margin-top:8px;">${fbSubs2.filter(s=>s.feedback.comment).map(s=>`
+            <div style="background:#fafafa;border-right:3px solid #7b1fa2;padding:8px 12px;border-radius:6px;margin-bottom:6px;font-size:13px;">
+              <strong>${s.name}:</strong> ${s.feedback.comment}
+            </div>`).join('')}
+          </div>
+        </div>` : ''}
+    `;
+  }
 }
 
 const QUESTION_LABELS = {
@@ -1087,9 +1542,23 @@ function showDetail(id) {
 
   document.getElementById('modal-title').textContent = 'إجابات: ' + s.name;
   const g = s.grading;
-  let html = `<div class="score-row"><span>العلامة التلقائية</span><span class="big">${g.autoScore} / ${g.autoMax}</span></div>
-  <div style="background:#fff8e1;border-radius:8px;padding:12px;margin-bottom:16px;font-size:13px;color:#856404;">
-    ⚠️ الأسئلة المفتوحة (${g.manualMax} علامة) تحتاج مراجعة يدوية
+  let html = `
+  <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-bottom:16px;">
+    <div style="background:#e3f2fd;border-radius:10px;padding:12px;text-align:center;">
+      <div style="font-size:22px;font-weight:800;color:#1565C0;">${g.autoScore}<span style="font-size:14px;color:#888;">/${g.autoMax}</span></div>
+      <div style="font-size:11px;color:#555;margin-top:2px;">موضوعي (تلقائي)</div>
+    </div>
+    <div style="background:#fff8e1;border-radius:10px;padding:12px;text-align:center;">
+      <div style="font-size:22px;font-weight:800;color:#e65100;">${g.manualMax}</div>
+      <div style="font-size:11px;color:#555;margin-top:2px;">مفتوح (يدوي)</div>
+    </div>
+    <div style="background:#e8f5e9;border-radius:10px;padding:12px;text-align:center;">
+      <div style="font-size:22px;font-weight:800;color:#2e7d32;">100</div>
+      <div style="font-size:11px;color:#555;margin-top:2px;">المجموع الكلي</div>
+    </div>
+  </div>
+  <div style="background:#fff8e1;border-radius:8px;padding:10px 12px;margin-bottom:16px;font-size:13px;color:#856404;">
+    ⚠️ يحتاج ${g.manualMax} علامة لمراجعة يدوية قبل احتساب العلامة النهائية من 100
   </div>`;
 
   Object.entries(g.details).forEach(([k, d]) => {
@@ -1265,6 +1734,112 @@ function showStudentResults(grading) {
     });
     document.getElementById('results-mistakes').innerHTML = html || '<p>لا توجد أخطاء في الأسئلة الموضوعية!</p>';
   }
+}
+
+// ===== FEEDBACK FUNCTIONS =====
+const fbState = {};
+
+function setFB(key, val, btn) {
+  fbState[key] = val;
+  const parent = btn.parentElement;
+  parent.querySelectorAll('.fb-choice').forEach(b => b.classList.remove('selected'));
+  btn.classList.add('selected');
+}
+
+let starRating = 0;
+function setStar(n) {
+  starRating = n;
+  document.getElementById('fb_stars').value = n;
+  document.querySelectorAll('.star').forEach((s, i) => {
+    s.classList.toggle('lit', i < n);
+  });
+}
+
+function submitFeedback() {
+  // Validate at least some answered
+  const required = ['difficulty','time','clarity','fair','digital'];
+  const missing = required.filter(k => !fbState[k]);
+  if (missing.length > 3) {
+    alert('الرجاء الإجابة على الأسئلة قبل الإرسال.');
+    return;
+  }
+  const feedback = {
+    studentCode: currentStudent,
+    time: new Date().toLocaleString('ar-SA'),
+    difficulty: fbState.difficulty || '',
+    time_enough: fbState.time || '',
+    clarity: fbState.clarity || '',
+    fair: fbState.fair || '',
+    digital: fbState.digital || '',
+    stars: starRating,
+    comment: document.getElementById('fb_comment')?.value?.trim() || ''
+  };
+  // Save feedback
+  try {
+    const fbs = JSON.parse(localStorage.getItem('physics_exam_feedback_v2') || '[]');
+    fbs.push(feedback);
+    localStorage.setItem('physics_exam_feedback_v2', JSON.stringify(fbs));
+  } catch(e) {}
+  // Show thanks
+  document.getElementById('fb-thanks').style.display = 'block';
+  document.querySelector('[onclick="submitFeedback()"]').style.display = 'none';
+}
+
+// ===== FEEDBACK TEACHER TAB =====
+function loadFeedbackDashboard() {
+  const fbs = JSON.parse(localStorage.getItem('physics_exam_feedback_v2') || '[]');
+  const el = document.getElementById('feedback-dashboard');
+  if (!el) return;
+  if (!fbs.length) { el.innerHTML = '<p style="color:#888;padding:20px;text-align:center;">لا توجد تقييمات بعد</p>'; return; }
+
+  const keys = ['difficulty','time_enough','clarity','fair','digital'];
+  const labels = { difficulty:'الصعوبة', time_enough:'الوقت', clarity:'الوضوح', fair:'العدالة', digital:'التجربة الرقمية' };
+  
+  // Count per option per key
+  const counts = {};
+  keys.forEach(k => { counts[k] = {}; });
+  fbs.forEach(fb => {
+    keys.forEach(k => { if(fb[k]) counts[k][fb[k]] = (counts[k][fb[k]]||0)+1; });
+  });
+
+  const avgStars = fbs.filter(f=>f.stars).reduce((a,f)=>a+f.stars,0) / (fbs.filter(f=>f.stars).length||1);
+  
+  let html = `<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin-bottom:24px;">
+    <div class="stat-card"><div class="num">${fbs.length}</div><div class="lbl">عدد المقيِّمين</div></div>
+    <div class="stat-card"><div class="num">${'⭐'.repeat(Math.round(avgStars))}</div><div class="lbl">متوسط التقييم (${avgStars.toFixed(1)}/5)</div></div>
+  </div>`;
+
+  keys.forEach(k => {
+    const opts = counts[k];
+    const total = Object.values(opts).reduce((a,b)=>a+b,0);
+    html += `<div style="margin-bottom:18px;"><div style="font-weight:700;color:#6a1b9a;margin-bottom:8px;">${labels[k]}</div>`;
+    Object.entries(opts).sort((a,b)=>b[1]-a[1]).forEach(([opt, cnt]) => {
+      const pct = Math.round(cnt/total*100);
+      html += `<div style="display:flex;align-items:center;gap:10px;margin-bottom:6px;font-size:14px;">
+        <div style="width:160px;text-align:right;flex-shrink:0;">${opt}</div>
+        <div style="flex:1;background:#f0f0f0;border-radius:6px;height:18px;overflow:hidden;">
+          <div style="background:linear-gradient(135deg,#6a1b9a,#ab47bc);height:100%;width:${pct}%;border-radius:6px;"></div>
+        </div>
+        <div style="width:50px;color:#888;">${cnt} (${pct}%)</div>
+      </div>`;
+    });
+    html += '</div>';
+  });
+
+  // Comments
+  const comments = fbs.filter(f=>f.comment);
+  if (comments.length) {
+    html += `<div style="margin-top:16px;"><div style="font-weight:700;color:#6a1b9a;margin-bottom:10px;">💬 ملاحظات الطلاب</div>`;
+    comments.forEach(f => {
+      html += `<div style="background:#f9f0ff;border-right:3px solid #ab47bc;border-radius:8px;padding:10px 14px;margin-bottom:8px;font-size:14px;">
+        <div style="color:#888;font-size:12px;margin-bottom:4px;">${f.studentCode} — ${f.time}</div>
+        <div>${f.comment}</div>
+      </div>`;
+    });
+    html += '</div>';
+  }
+
+  el.innerHTML = html;
 }
 
 function downloadReport() {
