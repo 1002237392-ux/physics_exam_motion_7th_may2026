@@ -1,0 +1,1295 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>امتحان فيزياء — موضوع الحركة | الصف السابع</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap');
+  body { font-family: 'Cairo', 'Segoe UI', Tahoma, Arial, sans-serif; background: linear-gradient(135deg, #f0f4ff 0%, #fff7f0 50%, #f0fff4 100%); color: #1a1a2e; direction: rtl; min-height: 100vh; }
+  
+  /* VIEWS */
+  .view { display: none; }
+  .view.active { display: block; }
+
+  /* HEADER */
+  .exam-header { background: linear-gradient(135deg, #0f2d5a 0%, #1a6fa8 50%, #0e8a6e 100%); color: white; padding: 0; text-align: center; position: relative; overflow: hidden; }
+  .exam-header::before { content: ''; position: absolute; top: -50%; left: -50%; width: 200%; height: 200%; background: radial-gradient(circle at 30% 50%, rgba(255,200,50,0.1) 0%, transparent 50%), radial-gradient(circle at 70% 30%, rgba(100,200,255,0.1) 0%, transparent 50%); pointer-events: none; }
+  .header-logo-bar { display: flex; align-items: center; justify-content: space-between; padding: 14px 24px 0; position: relative; z-index: 1; }
+  .header-logo { height: 64px; width: auto; border-radius: 8px; background: white; padding: 4px; box-shadow: 0 2px 12px rgba(0,0,0,0.25); }
+  .header-school-info { text-align: right; }
+  .header-school-name { font-size: 14px; font-weight: 700; opacity: 0.95; letter-spacing: 0.3px; }
+  .header-teacher { font-size: 12px; opacity: 0.75; margin-top: 2px; }
+  .header-main { padding: 12px 24px 20px; position: relative; z-index: 1; }
+  .exam-header h1 { font-size: 32px; font-weight: 900; margin-bottom: 4px; text-shadow: 0 2px 8px rgba(0,0,0,0.3); letter-spacing: 1px; }
+  .exam-header .subtitle { font-size: 15px; opacity: 0.9; margin-bottom: 8px; }
+  .total-badge { display: inline-block; background: linear-gradient(135deg, #FFD700, #FFA500); color: #1a1a00; border-radius: 20px; padding: 5px 18px; font-size: 14px; font-weight: 800; box-shadow: 0 2px 8px rgba(255,165,0,0.4); }
+
+  /* LANDING */
+  .landing { max-width: 500px; margin: 60px auto; padding: 20px; }
+  .landing-card { background: white; border-radius: 20px; padding: 40px; box-shadow: 0 8px 32px rgba(21,101,192,0.15); text-align: center; border: 1px solid rgba(21,101,192,0.08); }
+  .landing-card h2 { font-size: 22px; color: #1A5276; margin-bottom: 8px; }
+  .landing-card p { color: #666; margin-bottom: 28px; font-size: 15px; }
+  .btn { display: inline-block; padding: 12px 28px; border-radius: 10px; border: none; font-size: 16px; cursor: pointer; font-weight: 600; transition: all 0.2s; }
+  .btn-primary { background: linear-gradient(135deg, #1565C0, #1E88E5); color: white; width: 100%; margin-bottom: 12px; box-shadow: 0 4px 14px rgba(21,101,192,0.35); }
+  .btn-primary:hover { background: linear-gradient(135deg, #0d47a1, #1565C0); transform: translateY(-1px); }
+  .btn-secondary { background: #f0f0f0; color: #444; width: 100%; }
+  .btn-secondary:hover { background: #e0e0e0; }
+  .btn-danger { background: #e74c3c; color: white; }
+  .btn-danger:hover { background: #c0392b; }
+  .btn-success { background: #27ae60; color: white; }
+  .btn-success:hover { background: #1e8449; }
+
+  /* STUDENT FORM */
+  .student-form { max-width: 760px; margin: 0 auto; padding: 20px; }
+  .name-section { background: white; border-radius: 12px; padding: 24px; margin-bottom: 20px; box-shadow: 0 2px 8px rgba(0,0,0,0.06); }
+  .name-section input { width: 100%; padding: 12px 16px; border: 2px solid #ddd; border-radius: 8px; font-size: 16px; direction: rtl; transition: border-color 0.2s; }
+  .name-section input:focus { outline: none; border-color: #2E86AB; }
+  .name-section label { display: block; font-weight: 600; margin-bottom: 8px; color: #333; }
+
+  /* SECTION */
+  .section-card { background: white; border-radius: 14px; margin-bottom: 22px; box-shadow: 0 4px 16px rgba(0,0,0,0.08); overflow: hidden; border: 1px solid rgba(0,0,0,0.04); transition: box-shadow 0.2s; }
+  .section-card:hover { box-shadow: 0 8px 24px rgba(0,0,0,0.12); }
+  .section-header { background: linear-gradient(135deg, #1A5276, #2E86AB); color: white; padding: 16px 24px; }
+  .section-header h2 { font-size: 18px; font-weight: 700; }
+  .section-header .law { font-size: 13px; opacity: 0.9; margin-top: 4px; direction: ltr; text-align: left; font-weight: 600; }
+  .section-header .marks { font-size: 13px; opacity: 0.9; font-weight: 600; }
+  .bloom-badge { display: inline-block; background: rgba(255,255,255,0.25); border: 1px solid rgba(255,255,255,0.5); border-radius: 12px; padding: 2px 10px; font-size: 12px; font-weight: 700; margin-top: 6px; letter-spacing: 0.3px; }
+  .sec1-header { background: linear-gradient(135deg, #1565C0, #1E88E5); }
+  .sec2-header { background: linear-gradient(135deg, #00695C, #00ACC1); }
+  .sec3-header { background: linear-gradient(135deg, #6A1B9A, #AB47BC); }
+  .sec4-header { background: linear-gradient(135deg, #E65100, #FF8F00); }
+  .section-body { padding: 24px; }
+
+  /* QUESTION */
+  .question { margin-bottom: 28px; padding-bottom: 24px; border-bottom: 1px solid #f0f0f0; }
+  .question:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+  .q-label { font-size: 13px; color: #888; margin-bottom: 4px; }
+  .q-text { font-size: 17px; font-weight: 700; color: #1A5276; margin-bottom: 14px; line-height: 1.7; }
+  .q-sub { margin-bottom: 20px; }
+  .q-sub-text { font-size: 16px; color: #222; margin-bottom: 10px; line-height: 1.8; }
+  .q-marks { font-size: 12px; color: #888; margin-bottom: 8px; }
+
+  /* MCQ */
+  .choices { display: flex; flex-direction: column; gap: 8px; }
+  .choice-label { display: flex; align-items: center; gap: 10px; padding: 12px 16px; border: 2px solid #e0e0e0; border-radius: 8px; cursor: pointer; transition: all 0.15s; font-size: 16px; }
+  .choice-label:hover { border-color: #2E86AB; background: #f0f8ff; }
+  .choice-label input[type=radio] { accent-color: #1A5276; width: 20px; height: 20px; flex-shrink: 0; }
+  .choice-label.selected { border-color: #1A5276; background: #eaf2fb; }
+
+  /* TRUE/FALSE */
+  .tf-table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  .tf-table th { background: #f8f9fa; padding: 12px 16px; border: 1px solid #e0e0e0; font-weight: 700; color: #333; text-align: center; font-size: 16px; }
+  .tf-table td { padding: 12px 16px; border: 1px solid #e0e0e0; vertical-align: middle; font-size: 16px; }
+  .tf-table td:first-child { text-align: right; }
+  .tf-table tr:nth-child(even) { background: #fafafa; }
+  .tf-btns { display: flex; gap: 8px; justify-content: center; }
+  .tf-btn { padding: 9px 18px; border-radius: 6px; border: 2px solid #ddd; background: white; cursor: pointer; font-size: 16px; font-weight: 700; transition: all 0.15s; }
+  .tf-btn.correct-sel { background: #27ae60; color: white; border-color: #27ae60; }
+  .tf-btn.wrong-sel { background: #e74c3c; color: white; border-color: #e74c3c; }
+
+  /* TABLE FILL */
+  .fill-table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  .fill-table th { background: #1A5276; color: white; padding: 12px 16px; border: 1px solid #154360; text-align: center; font-size: 16px; font-weight: 700; }
+  .fill-table td { padding: 10px 12px; border: 1px solid #ddd; text-align: center; font-size: 16px; }
+  .fill-table input { width: 90px; padding: 8px 10px; border: 2px solid #2E86AB; border-radius: 6px; font-size: 17px; text-align: center; font-weight:600; }
+  .fill-table input:focus { outline: none; border-color: #1A5276; }
+  .fill-table .given { font-weight: 600; color: #333; }
+
+  /* SHORT ANSWER */
+  .short-answer textarea { width: 100%; padding: 14px; border: 2px solid #e0e0e0; border-radius: 8px; font-size: 17px; direction: rtl; resize: vertical; min-height: 80px; transition: border-color 0.2s; font-weight:500; }
+  .short-answer textarea:focus { outline: none; border-color: #2E86AB; }
+
+  /* SUBMIT */
+  .submit-section { background: white; border-radius: 12px; padding: 28px; margin-bottom: 40px; box-shadow: 0 2px 8px rgba(0,0,0,0.06); text-align: center; }
+  .submit-section p { color: #666; margin-bottom: 16px; font-size: 15px; }
+  .btn-submit { background: linear-gradient(135deg, #00695C, #00897B); color: white; padding: 14px 48px; border-radius: 12px; border: none; font-size: 18px; cursor: pointer; font-weight: 800; transition: all 0.2s; box-shadow: 0 4px 16px rgba(0,105,92,0.4); letter-spacing: 0.5px; }
+  .btn-submit:hover { background: linear-gradient(135deg, #004D40, #00695C); transform: translateY(-2px); box-shadow: 0 6px 20px rgba(0,105,92,0.5); }
+  .btn-submit:disabled { opacity: 0.6; cursor: not-allowed; transform: none; }
+
+  /* SUCCESS */
+  .success-card { max-width: 480px; margin: 80px auto; padding: 20px; text-align: center; }
+  .success-card .icon { font-size: 64px; margin-bottom: 16px; }
+  .success-card h2 { font-size: 24px; color: #1A5276; margin-bottom: 8px; }
+  .success-card p { color: #666; font-size: 16px; }
+
+  /* TEACHER */
+  .teacher-view { max-width: 960px; margin: 0 auto; padding: 20px; }
+  .teacher-header { background: linear-gradient(135deg, #154360, #1A5276); color: white; padding: 20px 28px; border-radius: 12px; margin-bottom: 24px; display: flex; justify-content: space-between; align-items: center; }
+  .teacher-header h2 { font-size: 20px; font-weight: 600; }
+  .stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-bottom: 24px; }
+  .stat-card { background: white; border-radius: 10px; padding: 18px; text-align: center; box-shadow: 0 2px 8px rgba(0,0,0,0.06); }
+  .stat-card .num { font-size: 28px; font-weight: 700; color: #1A5276; }
+  .stat-card .lbl { font-size: 12px; color: #888; margin-top: 4px; }
+  .results-table-wrap { background: white; border-radius: 12px; box-shadow: 0 2px 8px rgba(0,0,0,0.06); overflow: hidden; margin-bottom: 24px; }
+  .results-table-wrap h3 { padding: 16px 24px; border-bottom: 1px solid #f0f0f0; font-size: 16px; color: #1A5276; }
+  .results-table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  .results-table th { background: #f8f9fa; padding: 12px 16px; border-bottom: 1px solid #e0e0e0; color: #555; font-weight: 600; text-align: right; }
+  .results-table td { padding: 12px 16px; border-bottom: 1px solid #f5f5f5; vertical-align: middle; }
+  .results-table tr:last-child td { border-bottom: none; }
+  .results-table tr:hover td { background: #fafbff; }
+  .grade-badge { display: inline-block; padding: 3px 12px; border-radius: 20px; font-size: 12px; font-weight: 700; }
+  .grade-a { background: #d5f5e3; color: #1e8449; }
+  .grade-b { background: #d6eaf8; color: #154360; }
+  .grade-c { background: #fef9e7; color: #9a7d0a; }
+  .grade-d { background: #fce8e8; color: #922b21; }
+  .btn-detail { padding: 5px 12px; border-radius: 6px; border: 1.5px solid #2E86AB; background: white; color: #2E86AB; cursor: pointer; font-size: 13px; transition: all 0.15s; }
+  .btn-detail:hover { background: #2E86AB; color: white; }
+  .download-row { display: flex; gap: 12px; justify-content: flex-end; margin-bottom: 24px; }
+  .download-btn { display: flex; align-items: center; gap: 8px; padding: 10px 20px; border-radius: 8px; border: 1.5px solid #1A5276; background: white; color: #1A5276; cursor: pointer; font-size: 14px; font-weight: 600; transition: all 0.15s; }
+  .download-btn:hover { background: #1A5276; color: white; }
+
+  /* DETAIL MODAL */
+  .modal-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.5); z-index: 100; display: flex; align-items: center; justify-content: center; padding: 20px; }
+  .modal-overlay.hidden { display: none; }
+  .modal { background: white; border-radius: 16px; max-width: 700px; width: 100%; max-height: 85vh; overflow-y: auto; box-shadow: 0 20px 60px rgba(0,0,0,0.2); }
+  .modal-header { padding: 20px 24px; border-bottom: 1px solid #f0f0f0; display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; background: white; z-index: 1; }
+  .modal-header h3 { font-size: 18px; color: #1A5276; }
+  .modal-close { border: none; background: none; font-size: 22px; cursor: pointer; color: #888; padding: 4px 8px; }
+  .modal-body { padding: 24px; }
+  .answer-row { display: flex; justify-content: space-between; align-items: flex-start; padding: 10px 0; border-bottom: 1px solid #f5f5f5; font-size: 14px; gap: 12px; }
+  .answer-row:last-child { border-bottom: none; }
+  .answer-q { color: #555; flex: 1; }
+  .answer-v { font-weight: 600; text-align: left; }
+  .answer-v.correct { color: #27ae60; }
+  .answer-v.wrong { color: #e74c3c; }
+  .answer-v.manual { color: #f39c12; }
+  .score-row { background: #f0f8ff; border-radius: 8px; padding: 14px 16px; display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; }
+  .score-row .big { font-size: 28px; font-weight: 700; color: #1A5276; }
+
+  /* PASSWORD */
+  .password-section { max-width: 380px; margin: 100px auto; padding: 20px; }
+  .password-card { background: white; border-radius: 16px; padding: 36px; box-shadow: 0 4px 20px rgba(0,0,0,0.08); }
+  .password-card h2 { font-size: 20px; color: #1A5276; margin-bottom: 6px; }
+  .password-card p { color: #888; font-size: 14px; margin-bottom: 24px; }
+  .password-card input { width: 100%; padding: 12px 16px; border: 2px solid #ddd; border-radius: 8px; font-size: 16px; margin-bottom: 12px; text-align: center; letter-spacing: 4px; }
+  .password-card input:focus { outline: none; border-color: #1A5276; }
+  .error-msg { color: #e74c3c; font-size: 13px; text-align: center; margin-bottom: 8px; }
+
+  /* GRAPH */
+  .analysis-section { background: white; border-radius: 12px; padding: 24px; box-shadow: 0 2px 8px rgba(0,0,0,0.06); margin-bottom: 24px; }
+  .analysis-section h3 { font-size: 16px; color: #1A5276; margin-bottom: 16px; }
+  .bar-chart { display: flex; flex-direction: column; gap: 10px; }
+  .bar-row { display: flex; align-items: center; gap: 10px; font-size: 13px; }
+  .bar-label { width: 80px; text-align: right; color: #555; flex-shrink: 0; }
+  .bar-track { flex: 1; background: #f0f0f0; border-radius: 4px; height: 22px; overflow: hidden; }
+  .bar-fill { height: 100%; border-radius: 4px; display: flex; align-items: center; padding-right: 8px; color: white; font-size: 12px; font-weight: 600; min-width: 30px; transition: width 0.6s; }
+  .bar-fill.grade-a-bar { background: #27ae60; }
+  .bar-fill.grade-b-bar { background: #2E86AB; }
+  .bar-fill.grade-c-bar { background: #f39c12; }
+  .bar-fill.grade-d-bar { background: #e74c3c; }
+  .bar-count { width: 30px; text-align: left; color: #888; flex-shrink: 0; }
+
+  @media(max-width:600px) {
+    .stats-grid { grid-template-columns: repeat(2,1fr); }
+    .download-row { flex-direction: column; }
+    .teacher-header { flex-direction: column; gap: 12px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- LANDING -->
+<div id="view-landing" class="view active">
+  <div class="exam-header">
+    <div class="header-logo-bar">
+      <img src="https://i.postimg.cc/G3ghK9PH/sml-byt-hspr.png" alt="شعار المدرسة" class="header-logo" onerror="this.style.display='none'">
+      <div class="header-school-info">
+        <div class="header-school-name">مدرسة البخاري الشاملة</div>
+        <div class="header-teacher">معلمة الموضوع: منى مصطفى</div>
+      </div>
+    </div>
+    <div class="header-main">
+      <h1>🔬 امتحان فيزياء</h1>
+      <div class="subtitle">الصف السابع | موضوع: الحركة</div>
+      <span class="total-badge">⭐ المجموع الكلي: 100 علامة</span>
+    </div>
+  </div>
+  <div class="landing">
+    <div class="landing-card">
+      <div style="font-size:48px;margin-bottom:8px;">🔬</div>
+      <h2 style="font-size:24px;color:#1565C0;font-weight:900;">مرحباً بك!</h2>
+      <p style="color:#666;font-size:15px;margin-bottom:24px;">امتحان فيزياء | الصف السابع | الحركة</p>
+      <div style="background:linear-gradient(135deg,#e3f2fd,#f3e5f5);border-radius:12px;padding:12px;margin-bottom:20px;font-size:13px;color:#555;">
+        📌 اختر نوع الدخول للمتابعة
+      </div>
+      <button class="btn btn-primary" onclick="showView('view-student-name')" style="font-size:17px;padding:14px;border-radius:12px;">🎓 دخول الطالب</button>
+      <button class="btn btn-secondary" onclick="showView('view-teacher-password')">🔐 دخول المعلمة</button>
+    </div>
+  </div>
+</div>
+
+<!-- STUDENT CODE -->
+<div id="view-student-name" class="view">
+  <div class="exam-header">
+    <div class="header-logo-bar">
+      <img src="https://i.postimg.cc/G3ghK9PH/sml-byt-hspr.png" alt="شعار المدرسة" class="header-logo" onerror="this.style.display='none'">
+      <div class="header-school-info">
+        <div class="header-school-name">مدرسة البخاري الشاملة</div>
+        <div class="header-teacher">معلمة الموضوع: منى مصطفى</div>
+      </div>
+    </div>
+    <div class="header-main">
+      <h1>🔬 امتحان فيزياء</h1>
+      <div class="subtitle">الصف السابع | موضوع: الحركة</div>
+    </div>
+  </div>
+  <div class="landing">
+    <div class="landing-card">
+      <h2>أدخل رمزك الشخصي</h2>
+      <div style="background:#eaf4fb;border-right:4px solid #2E86AB;border-radius:8px;padding:14px 16px;margin-bottom:20px;text-align:right;">
+        <div style="font-weight:700;color:#1A5276;font-size:15px;margin-bottom:8px;">📋 كيف تعرف رمزك؟</div>
+        <div style="color:#333;font-size:14px;line-height:2.2;">
+          رمزك مكوّن من <strong>3 أحرف + رقمك في قائمة الصف</strong>:<br>
+          • <strong>الحرف الأول</strong> من اسمك<br>
+          • <strong>الحرف الأول</strong> من اسم والدك<br>
+          • <strong>الحرف الأول</strong> من اسم عائلتك<br>
+          • <strong>رقمك</strong> حسب قائمة الصف في iSKUR
+        </div>
+        <div style="margin-top:10px;background:white;border-radius:6px;padding:8px 12px;font-size:13px;color:#555;">
+          <strong>مثال:</strong> إذا اسمك سارة محمود علي، ورقمك في القائمة 7 → رمزك: <strong style="color:#1A5276;font-size:15px;">سمع7</strong>
+        </div>
+      </div>
+      <div style="text-align:right; margin-bottom:20px;">
+        <label style="display:block;font-weight:700;margin-bottom:10px;color:#333;font-size:16px;">رمزك الشخصي</label>
+        <input type="text" id="student-name-input" placeholder="مثال: سمع7" style="width:100%;padding:14px 18px;border:2px solid #ddd;border-radius:10px;font-size:22px;direction:rtl;letter-spacing:3px;text-align:center;font-weight:700;" maxlength="10"/>
+      </div>
+      <div id="code-error" style="color:#e74c3c;font-size:14px;margin-bottom:12px;display:none;font-weight:600;">الرجاء إدخال الرمز الشخصي</div>
+      <button class="btn btn-primary" onclick="startExam()">ابدأ الامتحان ←</button>
+      <br><br>
+      <button class="btn btn-secondary" onclick="showView('view-landing')">← رجوع</button>
+    </div>
+  </div>
+</div>
+
+<!-- STUDENT EXAM -->
+<div id="view-student" class="view">
+  <div class="exam-header">
+    <div class="header-logo-bar">
+      <img src="https://i.postimg.cc/G3ghK9PH/sml-byt-hspr.png" alt="شعار المدرسة" class="header-logo" onerror="this.style.display='none'">
+      <div class="header-school-info">
+        <div class="header-school-name">مدرسة البخاري الشاملة</div>
+        <div class="header-teacher">معلمة الموضوع: منى مصطفى</div>
+      </div>
+    </div>
+    <div class="header-main">
+      <h1>🔬 امتحان فيزياء</h1>
+      <div class="subtitle" id="student-name-display">الصف السابع | موضوع: الحركة</div>
+      <span class="total-badge">⭐ المجموع الكلي: 100 علامة</span>
+    </div>
+  </div>
+
+  <div class="student-form">
+    <!-- SECTION 1 -->
+    <div class="section-card">
+      <div class="section-header sec1-header">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:8px;">
+          <div>
+            <h2>📐 القسم الأول — الحركة بسرعة ثابتة</h2>
+            <div class="law">القانون: X = X₀ + Vt</div>
+          </div>
+          <div style="text-align:left;">
+            <div class="marks">40 علامة</div>
+            <div class="bloom-badge">🧠 تذكر • فهم • تطبيق</div>
+          </div>
+        </div>
+      </div>
+      <div class="section-body">
+
+        <!-- Q1 MCQ -->
+        <div class="question">
+          <div class="q-text" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;">
+            <span>السؤال 1 — اختيار متعدد</span>
+            <span style="display:flex;gap:8px;align-items:center;">
+              <span style="font-size:12px;background:#f0f0f0;color:#555;border-radius:10px;padding:2px 10px;font-weight:600;">12 علامة</span>
+              <span style="font-size:12px;background:linear-gradient(135deg,#667eea,#764ba2);color:white;border-radius:10px;padding:2px 10px;font-weight:700;">🧠 تذكر</span>
+            </span>
+          </div>
+
+          <div class="q-sub">
+            <div class="q-sub-text">أ. في المعادلة X = X₀ + Vt، ماذا يمثل X₀؟</div>
+            <div class="choices" id="q1a">
+              <label class="choice-label"><input type="radio" name="q1a" value="1"> السرعة اللحظية للجسم</label>
+              <label class="choice-label"><input type="radio" name="q1a" value="2"> موقع الجسم في بداية الحركة (t = 0)</label>
+              <label class="choice-label"><input type="radio" name="q1a" value="3"> الزمن الكلي للحركة</label>
+              <label class="choice-label"><input type="radio" name="q1a" value="4"> التسارع</label>
+            </div>
+          </div>
+
+          <div class="q-sub">
+            <div class="q-sub-text">ب. جسم يتحرك بسرعة ثابتة V = 3 m/s، وموقعه الابتدائي X₀ = 10 m. ما موقعه بعد 4 ثوانٍ؟</div>
+            <div class="choices" id="q1b">
+              <label class="choice-label"><input type="radio" name="q1b" value="1"> X = 22 m</label>
+              <label class="choice-label"><input type="radio" name="q1b" value="2"> X = 12 m</label>
+              <label class="choice-label"><input type="radio" name="q1b" value="3"> X = 34 m</label>
+              <label class="choice-label"><input type="radio" name="q1b" value="4"> X = 7 m</label>
+            </div>
+          </div>
+
+          <div class="q-sub">
+            <div class="q-sub-text">ج. الرسم البياني لموقع جسم يتحرك بسرعة ثابتة كدالة للزمن يكون:</div>
+            <div class="choices" id="q1c">
+              <label class="choice-label"><input type="radio" name="q1c" value="1"> منحنى متزايد</label>
+              <label class="choice-label"><input type="radio" name="q1c" value="2"> خطاً مستقيماً</label>
+              <label class="choice-label"><input type="radio" name="q1c" value="3"> خطاً أفقياً دائماً</label>
+              <label class="choice-label"><input type="radio" name="q1c" value="4"> منحنى تربيعياً</label>
+            </div>
+          </div>
+        </div>
+
+        <!-- Q2 TRUE/FALSE -->
+        <div class="question">
+          <div class="q-text" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;">
+            <span>السؤال 2 — صح أم خطأ</span>
+            <span style="display:flex;gap:8px;align-items:center;">
+              <span style="font-size:12px;background:#f0f0f0;color:#555;border-radius:10px;padding:2px 10px;font-weight:600;">10 علامات</span>
+              <span style="font-size:12px;background:linear-gradient(135deg,#667eea,#764ba2);color:white;border-radius:10px;padding:2px 10px;font-weight:700;">🧠 تذكر</span>
+            </span>
+          </div>
+          <div class="q-marks">ضع ✓ أو ✗ أمام كل عبارة</div>
+          <table class="tf-table">
+            <thead>
+              <tr><th>العبارة</th><th>صح / خطأ</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>إذا كان ميل الرسم البياني للموقع كدالة للزمن سالباً، فإن الجسم يتحرك في الاتجاه السالب.</td>
+                <td><div class="tf-btns"><button class="tf-btn" onclick="selectTF(this,'q2_1','true')">✓</button><button class="tf-btn" onclick="selectTF(this,'q2_1','false')">✗</button></div><input type="hidden" id="q2_1" value=""></td>
+              </tr>
+              <tr>
+                <td>نقطة تقاطع الرسم البياني مع المحور العامودي (محور X) تمثل موقع الجسم في بداية القياس.</td>
+                <td><div class="tf-btns"><button class="tf-btn" onclick="selectTF(this,'q2_2','true')">✓</button><button class="tf-btn" onclick="selectTF(this,'q2_2','false')">✗</button></div><input type="hidden" id="q2_2" value=""></td>
+              </tr>
+              <tr>
+                <td>الجسم الذي يتحرك بسرعة ثابتة يكون رسمه البياني (X بدلالة t) خطاً مستقيماً.</td>
+                <td><div class="tf-btns"><button class="tf-btn" onclick="selectTF(this,'q2_3','true')">✓</button><button class="tf-btn" onclick="selectTF(this,'q2_3','false')">✗</button></div><input type="hidden" id="q2_3" value=""></td>
+              </tr>
+              <tr>
+                <td>ميل الرسم البياني لموقع الجسم كدالة للزمن يمثل التسارع.</td>
+                <td><div class="tf-btns"><button class="tf-btn" onclick="selectTF(this,'q2_4','true')">✓</button><button class="tf-btn" onclick="selectTF(this,'q2_4','false')">✗</button></div><input type="hidden" id="q2_4" value=""></td>
+              </tr>
+              <tr>
+                <td>يمكن حساب السرعة من الجدول باستخدام نقطة واحدة فقط.</td>
+                <td><div class="tf-btns"><button class="tf-btn" onclick="selectTF(this,'q2_5','true')">✓</button><button class="tf-btn" onclick="selectTF(this,'q2_5','false')">✗</button></div><input type="hidden" id="q2_5" value=""></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Q3 TABLE FILL -->
+        <div class="question">
+          <div class="q-text" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;">
+            <span>السؤال 3 — أكمل الجدول</span>
+            <span style="display:flex;gap:8px;align-items:center;">
+              <span style="font-size:12px;background:#f0f0f0;color:#555;border-radius:10px;padding:2px 10px;font-weight:600;">10 علامات</span>
+              <span style="font-size:12px;background:linear-gradient(135deg,#667eea,#764ba2);color:white;border-radius:10px;padding:2px 10px;font-weight:700;">💡 فهم</span>
+            </span>
+          </div>
+          <div class="q-sub-text" style="margin-bottom:12px;">جسم يتحرك بسرعة ثابتة V = 4 m/s، وموقعه الابتدائي X₀ = 2 m</div>
+          <table class="fill-table">
+            <thead><tr><th>t (s) الزمن</th><th>X (m) الموقع</th></tr></thead>
+            <tbody>
+              <tr><td class="given">0</td><td class="given">2</td></tr>
+              <tr><td class="given">2</td><td><input type="number" id="q3_1" placeholder="؟"></td></tr>
+              <tr><td class="given">4</td><td><input type="number" id="q3_2" placeholder="؟"></td></tr>
+              <tr><td><input type="number" id="q3_3" placeholder="؟"></td><td class="given">18</td></tr>
+              <tr><td><input type="number" id="q3_4" placeholder="؟"></td><td class="given">26</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Q4 SHORT ANSWER -->
+        <div class="question">
+          <div class="q-text" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;">
+            <span>السؤال 4 — إجابات قصيرة</span>
+            <span style="display:flex;gap:8px;align-items:center;">
+              <span style="font-size:12px;background:#f0f0f0;color:#555;border-radius:10px;padding:2px 10px;font-weight:600;">8 علامات</span>
+              <span style="font-size:12px;background:linear-gradient(135deg,#667eea,#764ba2);color:white;border-radius:10px;padding:2px 10px;font-weight:700;">✏️ تطبيق</span>
+            </span>
+          </div>
+          <div class="q-sub">
+            <div class="q-sub-text">أ. جسم موقعه الابتدائي X₀ = 5 m ويتحرك بسرعة V = 6 m/s. اكتب المعادلة الرياضية التي تصف موقعه كدالة للزمن:</div>
+            <div class="short-answer"><textarea id="q4a" placeholder="اكتب إجابتك هنا..."></textarea></div>
+          </div>
+          <div class="q-sub">
+            <div class="q-sub-text">ب. ما هو موقع الجسم بعد مرور 3 ثوانٍ؟</div>
+            <div class="short-answer"><textarea id="q4b" placeholder="اكتب إجابتك هنا..."></textarea></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SECTION 2 -->
+    <div class="section-card">
+      <div class="section-header sec2-header">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:8px;">
+          <div>
+            <h2>⚡ القسم الثاني — الحركة بتسارع ثابت</h2>
+            <div class="law">القانون: V = V₀ + at</div>
+          </div>
+          <div style="text-align:left;">
+            <div class="marks">20 علامة</div>
+            <div class="bloom-badge">🔍 فهم • تطبيق</div>
+          </div>
+        </div>
+      </div>
+      <div class="section-body">
+
+        <!-- Q5 MCQ -->
+        <div class="question">
+          <div class="q-text" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;">
+            <span>السؤال 5 — اختيار متعدد</span>
+            <span style="display:flex;gap:8px;align-items:center;">
+              <span style="font-size:12px;background:#f0f0f0;color:#555;border-radius:10px;padding:2px 10px;font-weight:600;">8 علامات</span>
+              <span style="font-size:12px;background:linear-gradient(135deg,#667eea,#764ba2);color:white;border-radius:10px;padding:2px 10px;font-weight:700;">💡 فهم</span>
+            </span>
+          </div>
+          <div class="q-sub">
+            <div class="q-sub-text">أ. سيارة تبدأ من السكون وتتسارع بتسارع a = 2 m/s². ما سرعتها بعد 5 ثوانٍ؟</div>
+            <div class="choices">
+              <label class="choice-label"><input type="radio" name="q5a" value="1"> V = 5 m/s</label>
+              <label class="choice-label"><input type="radio" name="q5a" value="2"> V = 10 m/s</label>
+              <label class="choice-label"><input type="radio" name="q5a" value="3"> V = 7 m/s</label>
+              <label class="choice-label"><input type="radio" name="q5a" value="4"> V = 2 m/s</label>
+            </div>
+          </div>
+          <div class="q-sub">
+            <div class="q-sub-text">ب. جسم يتحرك بسرعة ابتدائية V₀ = 10 m/s وتسارع a = -2 m/s². متى يتوقف الجسم؟</div>
+            <div class="choices">
+              <label class="choice-label"><input type="radio" name="q5b" value="1"> بعد t = 10 s</label>
+              <label class="choice-label"><input type="radio" name="q5b" value="2"> بعد t = 5 s</label>
+              <label class="choice-label"><input type="radio" name="q5b" value="3"> بعد t = 2 s</label>
+              <label class="choice-label"><input type="radio" name="q5b" value="4"> لا يتوقف</label>
+            </div>
+          </div>
+        </div>
+
+        <!-- Q6 TABLE -->
+        <div class="question">
+          <div class="q-text" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;">
+            <span>السؤال 6 — أكمل الجدول</span>
+            <span style="display:flex;gap:8px;align-items:center;">
+              <span style="font-size:12px;background:#f0f0f0;color:#555;border-radius:10px;padding:2px 10px;font-weight:600;">6 علامات</span>
+              <span style="font-size:12px;background:linear-gradient(135deg,#667eea,#764ba2);color:white;border-radius:10px;padding:2px 10px;font-weight:700;">💡 فهم</span>
+            </span>
+          </div>
+          <div class="q-sub-text" style="margin-bottom:12px;">جسم بدأ من السكون (V₀ = 0) بتسارع a = 3 m/s²</div>
+          <table class="fill-table">
+            <thead><tr><th>t (s) الزمن</th><th>V (m/s) السرعة</th></tr></thead>
+            <tbody>
+              <tr><td class="given">0</td><td class="given">0</td></tr>
+              <tr><td class="given">2</td><td><input type="number" id="q6_1" placeholder="؟"></td></tr>
+              <tr><td class="given">4</td><td><input type="number" id="q6_2" placeholder="؟"></td></tr>
+              <tr><td><input type="number" id="q6_3" placeholder="؟"></td><td class="given">15</td></tr>
+              <tr><td class="given">7</td><td><input type="number" id="q6_4" placeholder="؟"></td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Q7 SHORT -->
+        <div class="question">
+          <div class="q-text" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;">
+            <span>السؤال 7 — تحليل وتطبيق</span>
+            <span style="display:flex;gap:8px;align-items:center;">
+              <span style="font-size:12px;background:#f0f0f0;color:#555;border-radius:10px;padding:2px 10px;font-weight:600;">6 علامات</span>
+              <span style="font-size:12px;background:linear-gradient(135deg,#667eea,#764ba2);color:white;border-radius:10px;padding:2px 10px;font-weight:700;">✏️ تطبيق</span>
+            </span>
+          </div>
+          <div class="q-sub-text" style="margin-bottom:12px;">قطار يتحرك بسرعة ابتدائية V₀ = 20 m/s ويكبح (يتباطأ) بتسارع a = -4 m/s².</div>
+          <div class="q-sub">
+            <div class="q-sub-text">أ. اكتب المعادلة الرياضية التي تصف سرعة القطار كدالة للزمن:</div>
+            <div class="short-answer"><textarea id="q7a" placeholder="اكتب إجابتك هنا..."></textarea></div>
+          </div>
+          <div class="q-sub">
+            <div class="q-sub-text">ب. احسب بعد كم ثانية يتوقف القطار:</div>
+            <div class="short-answer"><textarea id="q7b" placeholder="اكتب إجابتك وحلك هنا..."></textarea></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SECTION 3 -->
+    <div class="section-card">
+      <div class="section-header sec3-header">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:8px;">
+          <div>
+            <h2>📈 القسم الثالث — قراءة الرسوم البيانية</h2>
+          </div>
+          <div style="text-align:left;">
+            <div class="marks">20 علامة</div>
+            <div class="bloom-badge">🔬 تحليل • تفسير</div>
+          </div>
+        </div>
+      </div>
+      <div class="section-body">
+
+        <!-- Q8 -->
+        <div class="question">
+          <div class="q-text" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;">
+            <span>السؤال 8 — رسم بياني للموقع</span>
+            <span style="display:flex;gap:8px;align-items:center;">
+              <span style="font-size:12px;background:#f0f0f0;color:#555;border-radius:10px;padding:2px 10px;font-weight:600;">12 علامة</span>
+              <span style="font-size:12px;background:linear-gradient(135deg,#667eea,#764ba2);color:white;border-radius:10px;padding:2px 10px;font-weight:700;">🔬 تحليل</span>
+            </span>
+          </div>
+          <div class="q-sub-text" style="margin-bottom:12px;">الرسم البياني يصف موقع سيارة كدالة للزمن:</div>
+          <div style="background:#f8fafc;border-radius:10px;padding:16px;margin-bottom:16px;text-align:center;">
+            <canvas id="graph-q8" width="460" height="260" style="max-width:100%;border-radius:6px;"></canvas>
+            <div style="font-size:13px;color:#888;margin-top:6px;">رسم بياني للموقع (X) بدلالة الزمن (t)</div>
+          </div>
+          <div class="q-sub">
+            <div class="q-sub-text">أ. ما هو موقع السيارة في بداية القياس (t = 0)؟</div>
+            <div class="short-answer"><textarea id="q8a" placeholder="اكتب إجابتك..."></textarea></div>
+          </div>
+          <div class="q-sub">
+            <div class="q-sub-text">ب. احسب سرعة السيارة في المرحلة الأولى (من t=0 إلى t=4s):</div>
+            <div class="short-answer"><textarea id="q8b" placeholder="اكتب حلك هنا..."></textarea></div>
+          </div>
+          <div class="q-sub">
+            <div class="q-sub-text">ج. هل السرعة في المرحلة الأولى والثانية متساوية؟ فسّر:</div>
+            <div class="short-answer"><textarea id="q8c" placeholder="اكتب إجابتك..."></textarea></div>
+          </div>
+          <div class="q-sub">
+            <div class="q-sub-text">د. في أي مرحلة تتحرك السيارة بشكل أسرع؟</div>
+            <div class="choices">
+              <label class="choice-label"><input type="radio" name="q8d" value="1"> المرحلة الأولى</label>
+              <label class="choice-label"><input type="radio" name="q8d" value="2"> المرحلة الثانية</label>
+              <label class="choice-label"><input type="radio" name="q8d" value="3"> السرعتان متساويتان</label>
+            </div>
+          </div>
+        </div>
+
+        <!-- Q9 -->
+        <div class="question">
+          <div class="q-text" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;">
+            <span>السؤال 9 — رسم بياني للسرعة</span>
+            <span style="display:flex;gap:8px;align-items:center;">
+              <span style="font-size:12px;background:#f0f0f0;color:#555;border-radius:10px;padding:2px 10px;font-weight:600;">8 علامات</span>
+              <span style="font-size:12px;background:linear-gradient(135deg,#667eea,#764ba2);color:white;border-radius:10px;padding:2px 10px;font-weight:700;">🔬 تحليل</span>
+            </span>
+          </div>
+          <div class="q-sub-text" style="margin-bottom:12px;">الرسم البياني يصف سرعة جسم كدالة للزمن:</div>
+          <div style="background:#f8fafc;border-radius:10px;padding:16px;margin-bottom:16px;text-align:center;">
+            <canvas id="graph-q9" width="460" height="260" style="max-width:100%;border-radius:6px;"></canvas>
+            <div style="font-size:13px;color:#888;margin-top:6px;">رسم بياني للسرعة (V) بدلالة الزمن (t)</div>
+          </div>
+          <div class="q-sub">
+            <div class="q-sub-text">أ. ما هي السرعة الابتدائية للجسم (V₀)؟</div>
+            <div class="short-answer"><textarea id="q9a" placeholder="اكتب إجابتك..."></textarea></div>
+          </div>
+          <div class="q-sub">
+            <div class="q-sub-text">ب. هل الجسم يتحرك بسرعة ثابتة أم بتسارع؟ كيف عرفت ذلك من الرسم البياني؟</div>
+            <div class="short-answer"><textarea id="q9b" placeholder="اكتب إجابتك..."></textarea></div>
+          </div>
+          <div class="q-sub">
+            <div class="q-sub-text">ج. احسب التسارع من الرسم البياني:</div>
+            <div class="short-answer"><textarea id="q9c" placeholder="اكتب حلك هنا..."></textarea></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SECTION 4 -->
+    <div class="section-card">
+      <div class="section-header sec4-header">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:8px;">
+          <div>
+            <h2>🔭 القسم الرابع — مهارات البحث العلمي</h2>
+          </div>
+          <div style="text-align:left;">
+            <div class="marks">20 علامة</div>
+            <div class="bloom-badge">💡 تقييم • استنتاج • إبداع</div>
+          </div>
+        </div>
+      </div>
+      <div class="section-body">
+        <div class="question">
+          <div class="q-text" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;">
+            <span>السؤال 10 — تجربة العربة على المسار المائل</span>
+            <span style="display:flex;gap:8px;align-items:center;">
+              <span style="font-size:12px;background:#f0f0f0;color:#555;border-radius:10px;padding:2px 10px;font-weight:600;">20 علامة</span>
+              <span style="font-size:12px;background:linear-gradient(135deg,#667eea,#764ba2);color:white;border-radius:10px;padding:2px 10px;font-weight:700;">🏆 تقييم وإبداع</span>
+            </span>
+          </div>
+          <div class="q-sub-text" style="margin-bottom:16px;">أُجريت تجربة لدراسة حركة عربة تنزلق على مسار مائل أملس. بدأت العربة من السكون (V₀ = 0).<br><br>
+          <strong>نتائج التجربة:</strong></div>
+          <table class="fill-table" style="margin-bottom:20px;max-width:300px;">
+            <thead><tr><th>t (s)</th><th>V (m/s)</th></tr></thead>
+            <tbody>
+              <tr><td>0</td><td>0</td></tr>
+              <tr><td>1</td><td>2.5</td></tr>
+              <tr><td>2</td><td>5.0</td></tr>
+              <tr><td>3</td><td>7.5</td></tr>
+              <tr><td>4</td><td>10.0</td></tr>
+              <tr><td>5</td><td>12.5</td></tr>
+            </tbody>
+          </table>
+
+          <div class="q-sub">
+            <div class="q-sub-text">أ. (فهم) ما العلاقة بين السرعة والزمن التي تُظهرها نتائج التجربة؟</div>
+            <div class="short-answer"><textarea id="q10a" placeholder="اكتب إجابتك..."></textarea></div>
+          </div>
+          <div class="q-sub">
+            <div class="q-sub-text">ب. (فهم) ما هو التسارع في هذه التجربة؟ احسبه من الجدول مع إظهار الحل:</div>
+            <div class="short-answer"><textarea id="q10b" placeholder="اكتب حلك هنا..."></textarea></div>
+          </div>
+          <div class="q-sub">
+            <div class="q-sub-text">ج. (تفسير) لماذا تكون السرعة في t=0 تساوي صفراً؟</div>
+            <div class="short-answer"><textarea id="q10c" placeholder="اكتب إجابتك..."></textarea></div>
+          </div>
+          <div class="q-sub">
+            <div class="q-sub-text">د. (تفسير) ماذا يحدث للحركة لو كانت المنحدرة خشنة (بها احتكاك)؟ هل سيتغير التسارع؟ كيف؟</div>
+            <div class="short-answer"><textarea id="q10d" placeholder="اكتب إجابتك..."></textarea></div>
+          </div>
+          <div class="q-sub">
+            <div class="q-sub-text">هـ. (استنتاج) اكتب المعادلة الرياضية التي تصف حركة العربة في هذه التجربة (V كدالة t):</div>
+            <div class="short-answer"><textarea id="q10e" placeholder="اكتب إجابتك..."></textarea></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- BLOOM SUMMARY BEFORE SUBMIT -->
+    <div class="section-card">
+      <div class="section-body" style="padding:18px 24px;">
+        <div style="font-size:15px;font-weight:700;color:#333;margin-bottom:12px;text-align:center;">📊 توزيع مستويات الأسئلة — سلّم بلوم</div>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;">
+          <div style="background:linear-gradient(135deg,#e3f2fd,#bbdefb);border-radius:10px;padding:10px;text-align:center;">
+            <div style="font-size:20px;margin-bottom:4px;">🧠</div>
+            <div style="font-size:13px;font-weight:700;color:#1565C0;">تذكر</div>
+            <div style="font-size:11px;color:#555;">س1 + س2</div>
+            <div style="font-size:16px;font-weight:800;color:#1565C0;">22 علامة</div>
+          </div>
+          <div style="background:linear-gradient(135deg,#e8f5e9,#c8e6c9);border-radius:10px;padding:10px;text-align:center;">
+            <div style="font-size:20px;margin-bottom:4px;">💡</div>
+            <div style="font-size:13px;font-weight:700;color:#2e7d32;">فهم</div>
+            <div style="font-size:11px;color:#555;">س3 + س5 + س6</div>
+            <div style="font-size:16px;font-weight:800;color:#2e7d32;">24 علامة</div>
+          </div>
+          <div style="background:linear-gradient(135deg,#fff8e1,#ffecb3);border-radius:10px;padding:10px;text-align:center;">
+            <div style="font-size:20px;margin-bottom:4px;">✏️</div>
+            <div style="font-size:13px;font-weight:700;color:#e65100;">تطبيق</div>
+            <div style="font-size:11px;color:#555;">س4 + س7</div>
+            <div style="font-size:16px;font-weight:800;color:#e65100;">14 علامة</div>
+          </div>
+          <div style="background:linear-gradient(135deg,#f3e5f5,#e1bee7);border-radius:10px;padding:10px;text-align:center;">
+            <div style="font-size:20px;margin-bottom:4px;">🔬</div>
+            <div style="font-size:13px;font-weight:700;color:#6a1b9a;">تحليل</div>
+            <div style="font-size:11px;color:#555;">س8 + س9</div>
+            <div style="font-size:16px;font-weight:800;color:#6a1b9a;">20 علامة</div>
+          </div>
+          <div style="background:linear-gradient(135deg,#fce4ec,#f8bbd0);border-radius:10px;padding:10px;text-align:center;">
+            <div style="font-size:20px;margin-bottom:4px;">🏆</div>
+            <div style="font-size:13px;font-weight:700;color:#880e4f;">تقييم وإبداع</div>
+            <div style="font-size:11px;color:#555;">س10</div>
+            <div style="font-size:16px;font-weight:800;color:#880e4f;">20 علامة</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SUBMIT -->
+    <div class="submit-section">
+      <p>تأكد من الإجابة على جميع الأسئلة قبل التسليم.</p>
+      <button class="btn-submit" id="submit-btn" onclick="submitExam()">✅ تسليم الامتحان</button>
+    </div>
+  </div>
+</div>
+
+<!-- SUCCESS WITH RESULTS -->
+<div id="view-success" class="view">
+  <div class="exam-header">
+    <div class="header-logo-bar">
+      <img src="https://i.postimg.cc/G3ghK9PH/sml-byt-hspr.png" alt="شعار المدرسة" class="header-logo" onerror="this.style.display='none'">
+      <div class="header-school-info">
+        <div class="header-school-name">مدرسة البخاري الشاملة</div>
+        <div class="header-teacher">معلمة الموضوع: منى مصطفى</div>
+      </div>
+    </div>
+    <div class="header-main">
+      <h1>🔬 امتحان فيزياء</h1>
+      <div class="subtitle">الصف السابع | موضوع: الحركة</div>
+    </div>
+  </div>
+  <div class="student-form">
+    <div class="section-card" style="text-align:center;padding:20px;">
+      <div style="font-size:56px;margin-bottom:12px;">✅</div>
+      <h2 id="success-name" style="font-size:22px;color:#1A5276;margin-bottom:8px;">تم تسليم الامتحان!</h2>
+      <p style="color:#666;font-size:15px;">تم حفظ إجاباتك بنجاح.</p>
+    </div>
+
+    <!-- AUTO-SCORE SUMMARY -->
+    <div class="section-card">
+      <div class="section-header"><h2>📊 ملخص العلامات التلقائية</h2></div>
+      <div class="section-body" id="results-summary"></div>
+    </div>
+
+    <!-- MISTAKES DETAIL -->
+    <div class="section-card" id="mistakes-card" style="display:none;">
+      <div class="section-header" style="background:linear-gradient(135deg,#922b21,#e74c3c);"><h2>❌ الأسئلة التي تحتاج مراجعة (التصحيح التلقائي)</h2></div>
+      <div class="section-body" id="results-mistakes"></div>
+    </div>
+
+    <!-- OPEN QUESTIONS NOTE -->
+    <div style="background:#fff8e1;border-radius:12px;padding:16px 20px;margin-bottom:20px;border-right:4px solid #f39c12;">
+      <div style="font-weight:700;color:#856404;font-size:15px;margin-bottom:6px;">⚠️ ملاحظة للطالب</div>
+      <div style="color:#856404;font-size:14px;line-height:1.8;">الأسئلة المفتوحة (الكتابية) ستُصحَّح يدوياً من قِبل المعلمة. العلامة النهائية ستُبلَّغ لاحقاً.</div>
+    </div>
+  </div>
+</div>
+
+<!-- TEACHER PASSWORD -->
+<div id="view-teacher-password" class="view">
+  <div class="password-section">
+    <div class="password-card">
+      <h2>🔐 دخول المعلمة</h2>
+      <p>أدخل كلمة المرور للوصول إلى نتائج الطلاب</p>
+      <div id="pw-error" class="error-msg" style="display:none">كلمة المرور غير صحيحة</div>
+      <input type="password" id="pw-input" placeholder="كلمة المرور" onkeydown="if(event.key==='Enter')checkPassword()">
+      <button class="btn btn-primary" onclick="checkPassword()">دخول</button>
+      <br><br>
+      <button class="btn btn-secondary" onclick="showView('view-landing')">← رجوع</button>
+    </div>
+  </div>
+</div>
+
+<!-- TEACHER DASHBOARD -->
+<div id="view-teacher" class="view">
+  <div class="exam-header">
+    <div class="header-logo-bar">
+      <img src="https://i.postimg.cc/G3ghK9PH/sml-byt-hspr.png" alt="شعار المدرسة" class="header-logo" onerror="this.style.display='none'">
+      <div class="header-school-info">
+        <div class="header-school-name">مدرسة البخاري الشاملة</div>
+        <div class="header-teacher">منى مصطفى — معلمة الفيزياء</div>
+      </div>
+    </div>
+    <div class="header-main">
+      <h1>📊 لوحة المعلمة</h1>
+      <div class="subtitle">امتحان فيزياء — الصف السابع | موضوع: الحركة</div>
+    </div>
+  </div>
+  <div class="teacher-view">
+    <div class="teacher-header">
+      <h2>نتائج الطلاب</h2>
+      <button class="btn btn-secondary" onclick="showView('view-landing')" style="width:auto;padding:8px 20px;">← تسجيل الخروج</button>
+    </div>
+
+    <div class="stats-grid" id="stats-grid"></div>
+
+    <div class="analysis-section" id="analysis-section"></div>
+
+    <div class="download-row">
+      <button class="download-btn" onclick="downloadCSV()">⬇ تحميل النتائج (CSV)</button>
+      <button class="download-btn" onclick="downloadReport()">⬇ تحميل التقرير الكامل</button>
+    </div>
+
+    <div class="results-table-wrap">
+      <h3>قائمة الطلاب</h3>
+      <table class="results-table" id="results-table">
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>اسم الطالب</th>
+            <th>وقت التسليم</th>
+            <th>العلامة</th>
+            <th>التقدير</th>
+            <th>تفاصيل</th>
+          </tr>
+        </thead>
+        <tbody id="results-tbody"></tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- DETAIL MODAL -->
+<div id="detail-modal" class="modal-overlay hidden">
+  <div class="modal">
+    <div class="modal-header">
+      <h3 id="modal-title">تفاصيل إجابات الطالب</h3>
+      <button class="modal-close" onclick="closeModal()">✕</button>
+    </div>
+    <div class="modal-body" id="modal-body"></div>
+  </div>
+</div>
+
+<script>
+const CORRECT = {
+  q1a:'2', q1b:'1', q1c:'2',
+  q2_1:'true', q2_2:'true', q2_3:'true', q2_4:'false', q2_5:'false',
+  q3_1:10, q3_2:18, q3_3:4, q3_4:6,
+  q5a:'2', q5b:'2',
+  q6_1:6, q6_2:12, q6_3:5, q6_4:21,
+  q8d:'3'
+};
+
+const MARKS = {
+  q1a:4, q1b:4, q1c:4,
+  q2_1:2, q2_2:2, q2_3:2, q2_4:2, q2_5:2,
+  q3_1:2.5, q3_2:2.5, q3_3:2.5, q3_4:2.5,
+  q4a:4, q4b:4,
+  q5a:4, q5b:4,
+  q6_1:1.5, q6_2:1.5, q6_3:1.5, q6_4:1.5,
+  q7a:3, q7b:3,
+  q8a:3, q8b:3, q8c:3, q8d:3,
+  q9a:2, q9b:3, q9c:3,
+  q10a:4, q10b:4, q10c:3, q10d:5, q10e:4
+};
+
+const STORAGE_KEY = 'physics_exam_submissions_v2';
+const EXAM_TAKEN_KEY = 'physics_exam_taken_v2';
+let currentStudent = '';
+
+function getSubmissions() {
+  try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]'); } catch(e) { return []; }
+}
+function saveSubmissions(subs) {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(subs));
+}
+
+function showView(id) {
+  document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  window.scrollTo(0,0);
+}
+
+function startExam() {
+  const name = document.getElementById('student-name-input').value.trim();
+  const errEl = document.getElementById('code-error');
+  if (!name) {
+    if(errEl) errEl.style.display = 'block';
+    return;
+  }
+  if(errEl) errEl.style.display = 'none';
+  // Check if already submitted
+  const taken = localStorage.getItem(EXAM_TAKEN_KEY);
+  if (taken) {
+    const overlay = document.createElement('div');
+    overlay.style.cssText = 'position:fixed;inset:0;background:rgba(0,0,0,0.6);z-index:999;display:flex;align-items:center;justify-content:center;';
+    overlay.innerHTML = `<div style="background:white;border-radius:16px;padding:40px;text-align:center;max-width:380px;margin:20px;">
+      <div style="font-size:48px;margin-bottom:16px;">🔒</div>
+      <h3 style="color:#1A5276;font-size:20px;margin-bottom:12px;">تم تسليم الامتحان مسبقاً</h3>
+      <p style="color:#666;font-size:15px;margin-bottom:8px;">لقد سلّمت الامتحان بالرمز: <strong>${taken}</strong></p>
+      <p style="color:#888;font-size:13px;margin-bottom:24px;">يُسمح بمحاولة واحدة فقط لكل طالب.</p>
+      <button onclick="this.closest('div[style]').remove()" style="padding:10px 28px;background:#1A5276;color:white;border:none;border-radius:8px;font-size:15px;cursor:pointer;">حسناً</button>
+    </div>`;
+    document.body.appendChild(overlay);
+    return;
+  }
+  currentStudent = name;
+  document.getElementById('student-name-display').textContent = '🎓 الطالب: ' + name + ' | الصف السابع | الحركة';
+  showView('view-student');
+  setTimeout(initGraphs, 150);
+}
+
+function selectTF(btn, fieldId, val) {
+  const parent = btn.closest('.tf-btns');
+  parent.querySelectorAll('.tf-btn').forEach(b => { b.classList.remove('correct-sel','wrong-sel'); });
+  btn.classList.add(val === 'true' ? 'correct-sel' : 'wrong-sel');
+  document.getElementById(fieldId).value = val;
+}
+
+document.querySelectorAll('.choices').forEach(c => {
+  c.querySelectorAll('input[type=radio]').forEach(r => {
+    r.addEventListener('change', () => {
+      c.querySelectorAll('.choice-label').forEach(l => l.classList.remove('selected'));
+      r.closest('.choice-label').classList.add('selected');
+    });
+  });
+});
+
+function getVal(id) {
+  const el = document.getElementById(id);
+  return el ? el.value.trim() : '';
+}
+function getRadio(name) {
+  const sel = document.querySelector(`input[name="${name}"]:checked`);
+  return sel ? sel.value : '';
+}
+
+function gradeSubmission(answers) {
+  let auto = 0, manual = 0, details = {};
+  const autoKeys = ['q1a','q1b','q1c','q2_1','q2_2','q2_3','q2_4','q2_5','q3_1','q3_2','q3_3','q3_4','q5a','q5b','q6_1','q6_2','q6_3','q6_4','q8d'];
+  const manualKeys = ['q4a','q4b','q7a','q7b','q8a','q8b','q8c','q9a','q9b','q9c','q10a','q10b','q10c','q10d','q10e'];
+
+  autoKeys.forEach(k => {
+    const ans = String(answers[k] || '').trim();
+    const correct = String(CORRECT[k]).trim();
+    const isNum = !isNaN(correct);
+    let got = isNum ? (parseFloat(ans) === parseFloat(correct)) : (ans === correct);
+    const m = MARKS[k] || 0;
+    if (got) auto += m;
+    details[k] = { answer: ans, correct: correct, scored: got ? m : 0, max: m, type: 'auto' };
+  });
+
+  manualKeys.forEach(k => {
+    const ans = String(answers[k] || '').trim();
+    const m = MARKS[k] || 0;
+    manual += m;
+    details[k] = { answer: ans, scored: null, max: m, type: 'manual' };
+  });
+
+  return { autoScore: auto, manualMax: manual, autoMax: 100 - manual, details };
+}
+
+function submitExam() {
+  const btn = document.getElementById('submit-btn');
+  btn.disabled = true;
+  btn.textContent = 'جارٍ الحفظ...';
+
+  const answers = {
+    q1a: getRadio('q1a'), q1b: getRadio('q1b'), q1c: getRadio('q1c'),
+    q2_1: getVal('q2_1'), q2_2: getVal('q2_2'), q2_3: getVal('q2_3'), q2_4: getVal('q2_4'), q2_5: getVal('q2_5'),
+    q3_1: getVal('q3_1'), q3_2: getVal('q3_2'), q3_3: getVal('q3_3'), q3_4: getVal('q3_4'),
+    q4a: getVal('q4a'), q4b: getVal('q4b'),
+    q5a: getRadio('q5a'), q5b: getRadio('q5b'),
+    q6_1: getVal('q6_1'), q6_2: getVal('q6_2'), q6_3: getVal('q6_3'), q6_4: getVal('q6_4'),
+    q7a: getVal('q7a'), q7b: getVal('q7b'),
+    q8a: getVal('q8a'), q8b: getVal('q8b'), q8c: getVal('q8c'), q8d: getRadio('q8d'),
+    q9a: getVal('q9a'), q9b: getVal('q9b'), q9c: getVal('q9c'),
+    q10a: getVal('q10a'), q10b: getVal('q10b'), q10c: getVal('q10c'), q10d: getVal('q10d'), q10e: getVal('q10e')
+  };
+
+  const grading = gradeSubmission(answers);
+  const submission = {
+    id: Date.now(),
+    name: currentStudent,
+    time: new Date().toLocaleString('ar-SA'),
+    answers,
+    grading
+  };
+
+  const subs = getSubmissions();
+  subs.push(submission);
+  saveSubmissions(subs);
+  // Mark exam as taken (one-time entry)
+  localStorage.setItem(EXAM_TAKEN_KEY, currentStudent);
+
+  document.getElementById('success-name').textContent = 'تم تسليم الامتحان يا ' + currentStudent + '!';
+  showStudentResults(grading);
+  showView('view-success');
+}
+
+function checkPassword() {
+  const pw = document.getElementById('pw-input').value;
+  if (pw === '6151') {
+    document.getElementById('pw-error').style.display = 'none';
+    loadTeacherDashboard();
+    showView('view-teacher');
+  } else {
+    document.getElementById('pw-error').style.display = 'block';
+    document.getElementById('pw-input').value = '';
+  }
+}
+
+function getGrade(score) {
+  if (score >= 90) return { label: 'ممتاز', cls: 'grade-a', bar: 'grade-a-bar' };
+  if (score >= 75) return { label: 'جيد جداً', cls: 'grade-b', bar: 'grade-b-bar' };
+  if (score >= 60) return { label: 'جيد', cls: 'grade-c', bar: 'grade-c-bar' };
+  return { label: 'بحاجة تحسين', cls: 'grade-d', bar: 'grade-d-bar' };
+}
+
+function loadTeacherDashboard() {
+  const subs = getSubmissions();
+  const tbody = document.getElementById('results-tbody');
+  tbody.innerHTML = '';
+
+  if (subs.length === 0) {
+    tbody.innerHTML = '<tr><td colspan="6" style="text-align:center;color:#888;padding:32px;">لا توجد تسليمات حتى الآن</td></tr>';
+    document.getElementById('stats-grid').innerHTML = '<div class="stat-card"><div class="num">0</div><div class="lbl">لا يوجد طلاب</div></div>';
+    document.getElementById('analysis-section').innerHTML = '';
+    return;
+  }
+
+  const scores = subs.map(s => s.grading.autoScore);
+  const avg = scores.reduce((a,b)=>a+b,0)/scores.length;
+  const max = Math.max(...scores);
+  const min = Math.min(...scores);
+
+  const gradeCounts = {a:0,b:0,c:0,d:0};
+  subs.forEach(s => {
+    const g = getGrade(s.grading.autoScore * 100/s.grading.autoMax);
+    if (g.cls === 'grade-a') gradeCounts.a++;
+    else if (g.cls === 'grade-b') gradeCounts.b++;
+    else if (g.cls === 'grade-c') gradeCounts.c++;
+    else gradeCounts.d++;
+  });
+
+  document.getElementById('stats-grid').innerHTML = `
+    <div class="stat-card"><div class="num">${subs.length}</div><div class="lbl">عدد الطلاب</div></div>
+    <div class="stat-card"><div class="num">${avg.toFixed(1)}</div><div class="lbl">متوسط العلامة التلقائية (من 49)</div></div>
+    <div class="stat-card"><div class="num">${max}</div><div class="lbl">أعلى علامة تلقائية</div></div>
+    <div class="stat-card"><div class="num">${min}</div><div class="lbl">أدنى علامة تلقائية</div></div>
+  `;
+
+  const total = subs.length;
+  document.getElementById('analysis-section').innerHTML = `
+    <h3>توزيع التقديرات (العلامات التلقائية فقط — الأسئلة المفتوحة تحتاج مراجعة يدوية)</h3>
+    <div class="bar-chart">
+      <div class="bar-row">
+        <div class="bar-label">ممتاز (90+)</div>
+        <div class="bar-track"><div class="bar-fill grade-a-bar" style="width:${total?gradeCounts.a/total*100:0}%">${gradeCounts.a>0?gradeCounts.a:''}</div></div>
+        <div class="bar-count">${gradeCounts.a}</div>
+      </div>
+      <div class="bar-row">
+        <div class="bar-label">جيد جداً (75+)</div>
+        <div class="bar-track"><div class="bar-fill grade-b-bar" style="width:${total?gradeCounts.b/total*100:0}%">${gradeCounts.b>0?gradeCounts.b:''}</div></div>
+        <div class="bar-count">${gradeCounts.b}</div>
+      </div>
+      <div class="bar-row">
+        <div class="bar-label">جيد (60+)</div>
+        <div class="bar-track"><div class="bar-fill grade-c-bar" style="width:${total?gradeCounts.c/total*100:0}%">${gradeCounts.c>0?gradeCounts.c:''}</div></div>
+        <div class="bar-count">${gradeCounts.c}</div>
+      </div>
+      <div class="bar-row">
+        <div class="bar-label">بحاجة تحسين</div>
+        <div class="bar-track"><div class="bar-fill grade-d-bar" style="width:${total?gradeCounts.d/total*100:0}%">${gradeCounts.d>0?gradeCounts.d:''}</div></div>
+        <div class="bar-count">${gradeCounts.d}</div>
+      </div>
+    </div>
+  `;
+
+  subs.forEach((s, i) => {
+    const autoScore = s.grading.autoScore;
+    const pct = Math.round(autoScore / s.grading.autoMax * 100);
+    const g = getGrade(pct);
+    const tr = document.createElement('tr');
+    tr.innerHTML = `
+      <td>${i+1}</td>
+      <td style="font-weight:600">${s.name}</td>
+      <td style="color:#888;font-size:13px">${s.time}</td>
+      <td><strong>${autoScore}</strong>/${s.grading.autoMax} تلقائي <span style="color:#aaa;font-size:12px">(+${s.grading.manualMax} يدوي)</span></td>
+      <td><span class="grade-badge ${g.cls}">${g.label}</span></td>
+      <td><button class="btn-detail" onclick="showDetail(${s.id})">عرض</button></td>
+    `;
+    tbody.appendChild(tr);
+  });
+}
+
+const QUESTION_LABELS = {
+  q1a: 'س1-أ (MCQ)', q1b: 'س1-ب (MCQ)', q1c: 'س1-ج (MCQ)',
+  q2_1: 'س2-1 (صح/خطأ)', q2_2: 'س2-2 (صح/خطأ)', q2_3: 'س2-3 (صح/خطأ)', q2_4: 'س2-4 (صح/خطأ)', q2_5: 'س2-5 (صح/خطأ)',
+  q3_1: 'س3-جدول (t=2)', q3_2: 'س3-جدول (t=4)', q3_3: 'س3-جدول (X=18)', q3_4: 'س3-جدول (X=26)',
+  q4a: 'س4-أ (معادلة)', q4b: 'س4-ب (موقع بعد 3s)',
+  q5a: 'س5-أ (MCQ)', q5b: 'س5-ب (MCQ)',
+  q6_1: 'س6-جدول (t=2)', q6_2: 'س6-جدول (t=4)', q6_3: 'س6-جدول (V=15)', q6_4: 'س6-جدول (t=7)',
+  q7a: 'س7-أ (معادلة)', q7b: 'س7-ب (توقف)',
+  q8a: 'س8-أ (موقع)', q8b: 'س8-ب (السرعة)', q8c: 'س8-ج (مقارنة)', q8d: 'س8-د (أسرع مرحلة)',
+  q9a: 'س9-أ (V₀)', q9b: 'س9-ب (نوع الحركة)', q9c: 'س9-ج (التسارع)',
+  q10a: 'س10-أ (العلاقة)', q10b: 'س10-ب (التسارع)', q10c: 'س10-ج (V=0)', q10d: 'س10-د (احتكاك)', q10e: 'س10-هـ (المعادلة)'
+};
+
+function showDetail(id) {
+  const subs = getSubmissions();
+  const s = subs.find(x => x.id === id);
+  if (!s) return;
+
+  document.getElementById('modal-title').textContent = 'إجابات: ' + s.name;
+  const g = s.grading;
+  let html = `<div class="score-row"><span>العلامة التلقائية</span><span class="big">${g.autoScore} / ${g.autoMax}</span></div>
+  <div style="background:#fff8e1;border-radius:8px;padding:12px;margin-bottom:16px;font-size:13px;color:#856404;">
+    ⚠️ الأسئلة المفتوحة (${g.manualMax} علامة) تحتاج مراجعة يدوية
+  </div>`;
+
+  Object.entries(g.details).forEach(([k, d]) => {
+    const label = QUESTION_LABELS[k] || k;
+    const ans = d.answer || '(بدون إجابة)';
+    if (d.type === 'auto') {
+      html += `<div class="answer-row"><span class="answer-q">${label}</span><span class="answer-v ${d.scored > 0 ? 'correct' : 'wrong'}">${ans} ${d.scored > 0 ? '✓' : '✗'} (${d.scored}/${d.max})</span></div>`;
+    } else {
+      html += `<div class="answer-row"><span class="answer-q">${label}</span><div style="text-align:left;max-width:300px"><div style="font-size:13px;color:#333;margin-bottom:4px">${ans}</div><span class="answer-v manual">(${d.max} علامة — يدوي)</span></div></div>`;
+    }
+  });
+
+  document.getElementById('modal-body').innerHTML = html;
+  document.getElementById('detail-modal').classList.remove('hidden');
+}
+
+function closeModal() {
+  document.getElementById('detail-modal').classList.add('hidden');
+}
+
+function downloadCSV() {
+  const subs = getSubmissions();
+  if (!subs.length) { alert('لا توجد تسليمات'); return; }
+  const rows = [['الاسم','وقت التسليم','العلامة التلقائية (من 60)','العلامة اليدوية (من 40)','المجموع التقريبي']];
+  subs.forEach(s => {
+    rows.push([s.name, s.time, s.grading.autoScore, 'يدوي', s.grading.autoScore + '+ يدوي']);
+  });
+  const csv = rows.map(r => r.map(c => `"${c}"`).join(',')).join('\n');
+  const blob = new Blob(['\uFEFF' + csv], { type: 'text/csv;charset=utf-8;' });
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob);
+  a.download = 'نتائج_الامتحان.csv'; a.click();
+}
+
+// ===== DRAW GRAPHS =====
+function drawGraph(canvasId, points, xLabel, yLabel, color) {
+  const canvas = document.getElementById(canvasId);
+  if (!canvas) return;
+  const ctx = canvas.getContext('2d');
+  const W = canvas.width, H = canvas.height;
+  const PAD = { top: 30, right: 30, bottom: 50, left: 60 };
+  const plotW = W - PAD.left - PAD.right;
+  const plotH = H - PAD.top - PAD.bottom;
+
+  ctx.clearRect(0, 0, W, H);
+  ctx.fillStyle = '#ffffff';
+  ctx.fillRect(0, 0, W, H);
+
+  const xs = points.map(p=>p[0]), ys = points.map(p=>p[1]);
+  const minX=0, maxX=Math.max(...xs), minY=0, maxY=Math.max(...ys)*1.15;
+
+  function toCanv(x,y) {
+    return [
+      PAD.left + (x-minX)/(maxX-minX)*plotW,
+      PAD.top + (1-(y-minY)/(maxY-minY))*plotH
+    ];
+  }
+
+  // Grid
+  ctx.strokeStyle = '#e8ecf0'; ctx.lineWidth = 1;
+  for (let i=0;i<=5;i++) {
+    const yv = minY + i*(maxY-minY)/5;
+    const [cx,cy] = toCanv(minX,yv);
+    ctx.beginPath(); ctx.moveTo(PAD.left,cy); ctx.lineTo(PAD.left+plotW,cy); ctx.stroke();
+    ctx.fillStyle='#888'; ctx.font='12px Arial'; ctx.textAlign='right';
+    ctx.fillText(Math.round(yv*10)/10, PAD.left-6, cy+4);
+  }
+  for (let i=0;i<=maxX;i++) {
+    const [cx,cy] = toCanv(i,minY);
+    ctx.beginPath(); ctx.moveTo(cx,PAD.top); ctx.lineTo(cx,PAD.top+plotH); ctx.stroke();
+    ctx.fillStyle='#888'; ctx.font='12px Arial'; ctx.textAlign='center';
+    ctx.fillText(i, cx, PAD.top+plotH+18);
+  }
+
+  // Axes
+  ctx.strokeStyle='#333'; ctx.lineWidth=2;
+  ctx.beginPath(); ctx.moveTo(PAD.left,PAD.top); ctx.lineTo(PAD.left,PAD.top+plotH); ctx.lineTo(PAD.left+plotW,PAD.top+plotH); ctx.stroke();
+
+  // Line
+  ctx.strokeStyle=color; ctx.lineWidth=3;
+  ctx.beginPath();
+  points.forEach((p,i) => {
+    const [cx,cy] = toCanv(p[0],p[1]);
+    if(i===0) ctx.moveTo(cx,cy); else ctx.lineTo(cx,cy);
+  });
+  ctx.stroke();
+
+  // Points
+  points.forEach(p => {
+    const [cx,cy] = toCanv(p[0],p[1]);
+    ctx.fillStyle=color; ctx.beginPath(); ctx.arc(cx,cy,6,0,Math.PI*2); ctx.fill();
+    ctx.fillStyle='white'; ctx.beginPath(); ctx.arc(cx,cy,3,0,Math.PI*2); ctx.fill();
+    ctx.fillStyle='#333'; ctx.font='bold 12px Arial'; ctx.textAlign='center';
+    ctx.fillText(`(${p[0]},${p[1]})`, cx, cy-12);
+  });
+
+  // Labels
+  ctx.fillStyle='#333'; ctx.font='bold 13px Arial';
+  ctx.textAlign='center'; ctx.fillText(xLabel, PAD.left+plotW/2, H-6);
+  ctx.save(); ctx.translate(14, PAD.top+plotH/2); ctx.rotate(-Math.PI/2);
+  ctx.fillText(yLabel, 0, 0); ctx.restore();
+}
+
+function initGraphs() {
+  drawGraph('graph-q8', [[0,5],[4,25],[8,45]], 'الزمن t (s)', 'الموقع X (m)', '#1A5276');
+  drawGraph('graph-q9', [[0,2],[3,8],[6,14]], 'الزمن t (s)', 'السرعة V (m/s)', '#e67e22');
+}
+
+// Graphs are initialized when exam starts (called from startExam)
+
+// ===== SHOW RESULTS AFTER SUBMIT =====
+const CORRECT_LABELS = {
+  q1a: 'موقع الجسم في بداية الحركة (t=0)', q1b: 'X = 22 m', q1c: 'خطاً مستقيماً',
+  q2_1: 'صح ✓', q2_2: 'صح ✓', q2_3: 'صح ✓', q2_4: 'خطأ ✗', q2_5: 'خطأ ✗',
+  q3_1: '10', q3_2: '18', q3_3: '4', q3_4: '6',
+  q5a: 'V = 10 m/s', q5b: 'بعد t = 5 s',
+  q6_1: '6', q6_2: '12', q6_3: '5', q6_4: '21',
+  q8d: 'السرعتان متساويتان'
+};
+const STUDENT_FRIENDLY_LABELS = {
+  q1a: 'س1-أ: ماذا يمثل X₀؟', q1b: 'س1-ب: موقع الجسم بعد 4 ثوانٍ', q1c: 'س1-ج: شكل الرسم البياني',
+  q2_1: 'س2-1: ميل سالب → اتجاه سالب', q2_2: 'س2-2: تقاطع مع محور X', q2_3: 'س2-3: رسم السرعة الثابتة',
+  q2_4: 'س2-4: ميل الرسم يمثل ماذا؟', q2_5: 'س2-5: حساب السرعة من نقطة واحدة',
+  q3_1: 'س3: الموقع عند t=2', q3_2: 'س3: الموقع عند t=4', q3_3: 'س3: الزمن عند X=18', q3_4: 'س3: الزمن عند X=26',
+  q5a: 'س5-أ: سرعة بعد 5 ثوانٍ (a=2)', q5b: 'س5-ب: متى يتوقف الجسم؟',
+  q6_1: 'س6: السرعة عند t=2', q6_2: 'س6: السرعة عند t=4', q6_3: 'س6: الزمن عند V=15', q6_4: 'س6: السرعة عند t=7',
+  q8d: 'س8-د: في أي مرحلة السيارة أسرع؟'
+};
+
+function showStudentResults(grading) {
+  const autoKeys = ['q1a','q1b','q1c','q2_1','q2_2','q2_3','q2_4','q2_5','q3_1','q3_2','q3_3','q3_4','q5a','q5b','q6_1','q6_2','q6_3','q6_4','q8d'];
+  let correctCount=0, wrongItems=[];
+  autoKeys.forEach(k => {
+    const d = grading.details[k];
+    if(d && d.scored > 0) correctCount++;
+    else if(d) wrongItems.push(k);
+  });
+
+  const pct = Math.round(grading.autoScore / grading.autoMax * 100);
+  const scoreColor = pct>=85?'#27ae60':pct>=65?'#2E86AB':pct>=50?'#f39c12':'#e74c3c';
+
+  document.getElementById('results-summary').innerHTML = `
+    <div style="text-align:center;padding:20px 0;">
+      <div style="font-size:52px;font-weight:900;color:${scoreColor};">${grading.autoScore}<span style="font-size:28px;color:#aaa;">/${grading.autoMax}</span></div>
+      <div style="font-size:16px;color:#666;margin-top:4px;">علامتك التلقائية (الأسئلة الموضوعية)</div>
+      <div style="margin-top:16px;background:#f5f5f5;border-radius:12px;overflow:hidden;height:12px;max-width:300px;margin-left:auto;margin-right:auto;">
+        <div style="height:100%;background:${scoreColor};width:${pct}%;border-radius:12px;transition:width 1s;"></div>
+      </div>
+      <div style="margin-top:8px;font-size:14px;color:#888;">علامتك من الأسئلة الموضوعية (${grading.autoMax} علامة من أصل 100)</div>
+      <div style="margin-top:6px;font-size:14px;color:#f39c12;">+ ${grading.manualMax} علامة تخضع للتصحيح اليدوي</div>
+      <div style="margin-top:12px;font-size:14px;color:#27ae60;">✓ ${correctCount} إجابة صحيحة</div>
+      ${wrongItems.length>0?`<div style="margin-top:4px;font-size:14px;color:#e74c3c;">✗ ${wrongItems.length} إجابة تحتاج مراجعة</div>`:''}
+    </div>
+  `;
+
+  if(wrongItems.length > 0) {
+    document.getElementById('mistakes-card').style.display='block';
+    let html = '';
+    wrongItems.forEach(k => {
+      const d = grading.details[k];
+      const answerTF = k.startsWith('q2_') ? (d.answer==='true'?'صح ✓':'خطأ ✗') : d.answer;
+      const ansDisplay = d.answer ? answerTF : '(لم تُجب)';
+      html += `<div style="padding:14px 0;border-bottom:1px solid #f5f5f5;">
+        <div style="font-size:15px;font-weight:600;color:#333;margin-bottom:8px;">${STUDENT_FRIENDLY_LABELS[k]||k}</div>
+        <div style="display:flex;gap:20px;flex-wrap:wrap;">
+          <div style="background:#fce8e8;border-radius:8px;padding:8px 14px;font-size:14px;color:#922b21;">
+            ✗ إجابتك: <strong>${ansDisplay}</strong>
+          </div>
+          <div style="background:#d5f5e3;border-radius:8px;padding:8px 14px;font-size:14px;color:#1e8449;">
+            ✓ الصحيح: <strong>${CORRECT_LABELS[k]||d.correct}</strong>
+          </div>
+        </div>
+      </div>`;
+    });
+    document.getElementById('results-mistakes').innerHTML = html || '<p>لا توجد أخطاء في الأسئلة الموضوعية!</p>';
+  }
+}
+
+function downloadReport() {
+  const subs = getSubmissions();
+  if (!subs.length) { alert('لا توجد تسليمات'); return; }
+  const avg = (subs.reduce((a,s)=>a+s.grading.autoScore,0)/subs.length).toFixed(1);
+  let txt = `تقرير امتحان فيزياء — الصف السابع\nتاريخ التقرير: ${new Date().toLocaleDateString('ar-SA')}\n`;
+  txt += `عدد الطلاب: ${subs.length} | متوسط العلامة التلقائية (موضوعي): ${avg}/49 + 51 يدوي = 100 كلي\n\n`;
+  txt += '='.repeat(60) + '\n';
+  subs.forEach((s,i) => {
+    txt += `\n${i+1}. ${s.name} — ${s.time}\n`;
+    txt += `   العلامة التلقائية (موضوعي): ${s.grading.autoScore}/${s.grading.autoMax}\n`;
+    txt += `   الأسئلة المفتوحة: ${s.grading.manualMax} علامة (تحتاج مراجعة)\n`;
+    txt += `   الإجابات المفتوحة:\n`;
+    const manualKeys = ['q4a','q4b','q7a','q7b','q8a','q8b','q8c','q9a','q9b','q9c','q10a','q10b','q10c','q10d','q10e'];
+    manualKeys.forEach(k => {
+      const d = s.grading.details[k];
+      if (d && d.answer) txt += `     ${QUESTION_LABELS[k]}: ${d.answer}\n`;
+    });
+    txt += '-'.repeat(40) + '\n';
+  });
+  const blob = new Blob([txt], { type: 'text/plain;charset=utf-8;' });
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob);
+  a.download = 'تقرير_الامتحان_الكامل.txt'; a.click();
+}
+</script>
+</body>
+</html>
